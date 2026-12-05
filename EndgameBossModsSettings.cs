@@ -56,8 +56,8 @@ public class EndgameBossModsSettings : ISettings
     public ToggleNode RecordPlayerBuffs { get; set; } = new(true);
     public ToggleNode RecordGroundObjects { get; set; } = new(true);
     public RangeNode<float> GroundObjectMaxDistance { get; set; } = new(334f, 20f, 400f);
-    /// <summary>Full-state sample period. 100-250 ms gives near-continuous data; the file is written on a background thread.</summary>
-    public RangeNode<int> SnapshotIntervalMs { get; set; } = new(100, 100, 1000);
+    /// <summary>Full-state sample period (default 33 ms = about one game server tick; 20 ms is the minimum and is limited by your frame rate); the file is written on a background thread.</summary>
+    public RangeNode<int> SnapshotIntervalMs { get; set; } = new(33, 20, 1000);
     /// <summary>Slow sample period used until a boss is near/damaged/casting (map clearing, walking to the boss).</summary>
     public RangeNode<int> PreFightIntervalMs { get; set; } = new(1000, 250, 5000);
     /// <summary>Grid distance to a boss at which fast recording starts.</summary>

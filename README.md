@@ -11,9 +11,9 @@ PoE 2 bosses are mostly undocumented, so the plugin first **records** fights, th
 3. Enable "Endgame Boss Mods 2" in the plugin list.
 
 ## Recorder (what to test in game)
-- **Auto scan** (default on): in every non-town area that is not in the database the plugin waits; when a hostile **Unique** monster (or a monster whose metadata path contains `Boss`) appears, it starts recording at 100 ms immediately (`EngageOnSight`, no distance gate).
+- **Auto scan** (default on): in every non-town area that is not in the database the plugin waits; when a hostile **Unique** monster (or a monster whose metadata path contains `Boss`) appears, it starts fast recording immediately (`EngageOnSight`, no distance gate).
 - **F9**: start/stop a manual scan anywhere (also picks up nearby rares). **F8**: drop a marker in the recording. **F10**: test overlay.
-- Output: `<plugin config dir>/Recordings/<id>_<date>_<time>.jsonl` (full state every 100 ms near a boss, 1 s before) plus `.summary.json` written when you leave the area.
+- Output: `<plugin config dir>/Recordings/<id>_<date>_<time>.jsonl` (full state every 33 ms near a boss (setting `SnapshotIntervalMs`, 20 ms minimum), 1 s before) plus `.summary.json` written when you leave the area.
 - Known bosses (see `Data/bosses.json`) attach by metadata path as soon as they appear.
 
 ## Data status
