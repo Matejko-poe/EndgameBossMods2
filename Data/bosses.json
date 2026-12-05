@@ -11,6 +11,279 @@
   },
   "encounters": [
     {
+      "id": "bloated_miller",
+      "name": "The Bloated Miller",
+      "act": 1,
+      "campaignOrder": 1,
+      "arena": "The Riverbank (G1_1)",
+      "areaIds": [
+        "G1_1"
+      ],
+      "uberAreaIds": [],
+      "uberAreaLevel": null,
+      "manualOnly": false,
+      "bossPathHints": [
+        "SwollenMiller/SwollenMillerBoss@"
+      ],
+      "wikiMonsterLevel": null,
+      "source": "https://poe2db.tw/us/The_Bloated_Miller (name, metadata); skills measured by the recorder",
+      "phases": [],
+      "stages": [],
+      "skills": [
+        {
+          "key": "engage",
+          "name": "Engage (intro)",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "SwollenMillerEmptyActionEngage",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 1,
+            "gapsSec": [],
+            "castTimesSec": [
+              5.3
+            ]
+          },
+          "note": "First action of the fight, 47 units from the player."
+        },
+        {
+          "key": "slam",
+          "name": "Slam",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "SwollenMillerSlam",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 5,
+            "gapsSec": [
+              12.18,
+              12.89,
+              12.43,
+              9.21
+            ],
+            "castTimesSec": [
+              7.3,
+              19.5,
+              32.4,
+              44.8,
+              54.0
+            ]
+          },
+          "note": null
+        },
+        {
+          "key": "slap",
+          "name": "Melee Slap",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "SwollenMillerMeleeSlap",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 5,
+            "gapsSec": [
+              2.12,
+              8.32,
+              5.7,
+              24.19
+            ],
+            "castTimesSec": [
+              12.1,
+              14.2,
+              22.5,
+              28.2,
+              52.4
+            ]
+          },
+          "note": null
+        },
+        {
+          "key": "backhand",
+          "name": "Melee Backhand",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "SwollenMillerMeleeBackhand",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 5,
+            "gapsSec": [
+              2.5,
+              2.09,
+              9.1,
+              22.75
+            ],
+            "castTimesSec": [
+              12.3,
+              14.8,
+              16.9,
+              26.0,
+              48.8
+            ]
+          },
+          "note": "Often follows Slap within ~0.2 s (combo)."
+        },
+        {
+          "key": "zombie_summon",
+          "name": "Zombie summon",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "GTSwollenMillerZombieSummon",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 2,
+            "gapsSec": [
+              21.87
+            ],
+            "castTimesSec": [
+              17.0,
+              38.9
+            ]
+          },
+          "note": "Summons drowned zombies (Lumberjack, OneHandAxe/Unarmed variants)."
+        },
+        {
+          "key": "charge",
+          "name": "Charge (enraged)",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "TCSwollenMillerChargeEnraged",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 3,
+            "gapsSec": [
+              13.11,
+              9.24
+            ],
+            "castTimesSec": [
+              22.7,
+              35.8,
+              45.0
+            ]
+          },
+          "note": null
+        },
+        {
+          "key": "trample_combo",
+          "name": "Trample combo",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "SwollenMillerMeleeTrampleCombo",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 5,
+            "gapsSec": [
+              6.3,
+              3.2,
+              6.2,
+              7.5
+            ],
+            "castTimesSec": [
+              25.9,
+              32.2,
+              35.4,
+              41.6,
+              49.1
+            ]
+          },
+          "note": null
+        },
+        {
+          "key": "combo2",
+          "name": "Melee combo 2",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "measured": true,
+          "skillIdHint": "SwollenMillerMeleeCombo2",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 1,
+            "casts": 3,
+            "gapsSec": [
+              13.45,
+              7.52
+            ],
+            "castTimesSec": [
+              28.0,
+              41.4,
+              48.9
+            ]
+          },
+          "note": null
+        }
+      ],
+      "immuneWindows": [],
+      "hpTriggers": [],
+      "introSec": null,
+      "introUberSec": null,
+      "soakPaths": [],
+      "dangerPaths": [],
+      "travelPaths": [],
+      "measuredRun": [
+        {
+          "date": "2026-12-05",
+          "fights": 1,
+          "player": "level 1, 50 hp (weak character)",
+          "bossHp": 435,
+          "fightSec": 56.7,
+          "recording": "auto_G1_1_20261205_203613 (not in repo)",
+          "observations": [
+            "Boss attackable from first sighting (no phase / immunity toggles seen).",
+            "No stage changes found; skill mix is the same through the fight. 8 distinct skills in 30 casts.",
+            "Slam gaps 12.2/12.9/12.4/9.2 s (n=1 fight): candidate fixed cooldown ~12 s, needs more fights.",
+            "Zombie summon casts at 17.0 s and 38.9 s (gap 21.9 s).",
+            "Visual slamCascade.ao (Act1_FOUR/SwollenMiller) seen at 11.0 s - which skill spawns it is not matched yet.",
+            "Boss buffs: boss_base_tapering_damage_buff (<=7.8 s), disable_instant_teleports (50.4 s), was_heavy_stunned_recently (0.3 s).",
+            "One 16% hit at 53.1 s with no hazard object nearby - source unidentified (probably a melee attack)."
+          ]
+        }
+      ]
+    },
+    {
       "id": "arbiter_of_ash",
       "name": "The Arbiter of Ash",
       "arena": "The Burning Monolith (pinnacle)",
@@ -271,7 +544,10 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
-      "measuredRun": []
+      "measuredRun": [],
+      "act": null,
+      "campaignOrder": null,
+      "content": "Pinnacle (Burning Monolith)"
     },
     {
       "id": "king_in_the_mists",
@@ -381,7 +657,9 @@
       "soakPaths": [],
       "dangerPaths": [],
       "measuredRun": [],
-      "notes": "Skill keys here are display names from the wiki; internal skill ids are unknown until recorded. Map variant has 'monster has second form' per wiki. AI state names seen in script: light, bubble_shield, emerge (triggers not stated)."
+      "notes": "Skill keys here are display names from the wiki; internal skill ids are unknown until recorded. Map variant has 'monster has second form' per wiki. AI state names seen in script: light, bubble_shield, emerge (triggers not stated).",
+      "act": 1,
+      "campaignOrder": 12
     },
     {
       "id": "zarokh",
@@ -505,7 +783,10 @@
       "soakPaths": [],
       "dangerPaths": [],
       "measuredRun": [],
-      "notes": "Wiki skill names are display names; internal ids unknown until recorded. STANDALONE variant is level 68 (wiki summary)."
+      "notes": "Wiki skill names are display names; internal ids unknown until recorded. STANDALONE variant is level 68 (wiki summary).",
+      "act": null,
+      "campaignOrder": null,
+      "content": "Trial of the Sekhemas"
     },
     {
       "id": "count_geonor",
@@ -671,7 +952,9 @@
       "soakPaths": [],
       "dangerPaths": [],
       "measuredRun": [],
-      "notes": "Two forms: human and wolf (shapeshift skills). Trigger of the form change is not stated."
+      "notes": "Two forms: human and wolf (shapeshift skills). Trigger of the form change is not stated.",
+      "act": 1,
+      "campaignOrder": 15
     },
     {
       "id": "executioner",
@@ -794,7 +1077,9 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
-      "measuredRun": []
+      "measuredRun": [],
+      "act": 1,
+      "campaignOrder": 13
     },
     {
       "id": "blind_beast",
@@ -889,7 +1174,9 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
-      "measuredRun": []
+      "measuredRun": [],
+      "act": 4,
+      "campaignOrder": 1
     },
     {
       "id": "sekhemas_bosses",
@@ -912,7 +1199,9 @@
       "soakPaths": [],
       "dangerPaths": [],
       "measuredRun": [],
-      "notes": "Names only (wiki): Rattlecage the Earthbreaker, Hadi of the Flaming River, Rafiq of the Frozen Spring, Ashar the Sand Mother, Zarokh the Temporal. No metadata paths read yet."
+      "notes": "Names only (wiki): Rattlecage the Earthbreaker, Hadi of the Flaming River, Rafiq of the Frozen Spring, Ashar the Sand Mother, Zarokh the Temporal. No metadata paths read yet.",
+      "act": null,
+      "campaignOrder": null
     }
   ]
 }

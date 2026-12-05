@@ -1,0 +1,278 @@
+{
+  "source": "https://poe2db.tw/us/Act_1 .. Act_4 (2026-12-05)",
+  "note": "Order as listed on poe2db. Area ids are known only where marked; metadata paths only for bosses already recorded. Act 4 order is a suggestion (non-linear). Acts 5-6/interlude not checked.",
+  "acts": {
+    "1": [
+      {
+        "order": 1,
+        "name": "The Bloated Miller",
+        "area": "The Riverbank (G1_1)",
+        "optional": false
+      },
+      {
+        "order": 2,
+        "name": "Beira of the Rotten Pack",
+        "area": "Clearfell",
+        "optional": false
+      },
+      {
+        "order": 3,
+        "name": "The Devourer",
+        "area": "Mud Burrow",
+        "optional": true
+      },
+      {
+        "order": 4,
+        "name": "The Brambleghast",
+        "area": "The Grelwood",
+        "optional": true
+      },
+      {
+        "order": 5,
+        "name": "Areagne, Forgotten Witch",
+        "area": "The Grelwood",
+        "optional": true
+      },
+      {
+        "order": 6,
+        "name": "The Rust King",
+        "area": "The Red Vale",
+        "optional": false
+      },
+      {
+        "order": 7,
+        "name": "Ervig, the Rotten Druid",
+        "area": "The Grim Tangle",
+        "optional": true
+      },
+      {
+        "order": 8,
+        "name": "Lachlann of Endless Lament",
+        "area": "Cemetery of the Eternals",
+        "optional": false
+      },
+      {
+        "order": 9,
+        "name": "Asinia, the Praetor's Consort",
+        "area": "Tomb of the Consort",
+        "optional": false
+      },
+      {
+        "order": 10,
+        "name": "Draven, the Eternal Praetor",
+        "area": "Mausoleum of the Praetor",
+        "optional": false
+      },
+      {
+        "order": 11,
+        "name": "The Crowbell",
+        "area": "Hunting Grounds",
+        "optional": true
+      },
+      {
+        "order": 12,
+        "name": "The King in the Mists",
+        "area": "Freythorn",
+        "optional": false
+      },
+      {
+        "order": 13,
+        "name": "The Executioner",
+        "area": "Ogham Village",
+        "optional": false
+      },
+      {
+        "order": 14,
+        "name": "Candlemass, the Living Rite",
+        "area": "Ogham Manor",
+        "optional": true
+      },
+      {
+        "order": 15,
+        "name": "Count Geonor",
+        "area": "Ogham Manor",
+        "optional": false
+      }
+    ],
+    "2": [
+      {
+        "order": 1,
+        "name": "Rathbreaker",
+        "area": "Vastiri Outskirts",
+        "optional": false
+      },
+      {
+        "order": 2,
+        "name": "Rudja, Dread Engineer",
+        "area": "Mawdun Mine",
+        "optional": false
+      },
+      {
+        "order": 3,
+        "name": "Balbala, the Traitor",
+        "area": "Traitor's Passage",
+        "optional": true
+      },
+      {
+        "order": 4,
+        "name": "Jamanra, the Risen King",
+        "area": "The Halani Gates",
+        "optional": false
+      },
+      {
+        "order": 5,
+        "name": "Tor Gul, the Defiler",
+        "area": "The Spires of Deshar",
+        "optional": false
+      },
+      {
+        "order": 6,
+        "name": "Jamanra, the Abomination",
+        "area": "The Dreadnought",
+        "optional": false
+      }
+    ],
+    "3": [
+      {
+        "order": 1,
+        "name": "Rootdredge",
+        "area": "Sandswept Marsh",
+        "optional": true
+      },
+      {
+        "order": 2,
+        "name": "Mighty Silverfist",
+        "area": "Jungle Ruins",
+        "optional": true
+      },
+      {
+        "order": 3,
+        "name": "Xyclucian, the Chimera",
+        "area": "Chimeral Wetlands",
+        "optional": false
+      },
+      {
+        "order": 4,
+        "name": "Ignagduk, the Bog Witch",
+        "area": "The Azak Bog",
+        "optional": true
+      },
+      {
+        "order": 5,
+        "name": "Blackjaw, the Remnant",
+        "area": "Jiquani's Machinarium",
+        "optional": true
+      },
+      {
+        "order": 6,
+        "name": "Zicoatl, Warden of the Core",
+        "area": "Jiquani's Sanctum",
+        "optional": false
+      },
+      {
+        "order": 7,
+        "name": "Mektul, the Forgemaster",
+        "area": "The Molten Vault",
+        "optional": true
+      },
+      {
+        "order": 8,
+        "name": "The Queen of Filth",
+        "area": "Apex of Filth",
+        "optional": false
+      },
+      {
+        "order": 9,
+        "name": "Ketzuli, High Priest of the Sun",
+        "area": "Temple of Kopec",
+        "optional": false
+      },
+      {
+        "order": 10,
+        "name": "Viper Napuatzi",
+        "area": "Utzaal (Past)",
+        "optional": false
+      },
+      {
+        "order": 11,
+        "name": "Doryani, Royal Thaumaturge",
+        "area": "The Black Chambers (Past)",
+        "optional": false
+      }
+    ],
+    "4": [
+      {
+        "order": 1,
+        "name": "The Blind Beast",
+        "area": "Isle of Kin",
+        "optional": true
+      },
+      {
+        "order": 2,
+        "name": "Krutog, Lord of Kin",
+        "area": "Volcanic Warrens",
+        "optional": false
+      },
+      {
+        "order": 3,
+        "name": "Great White One",
+        "area": "Whakapanu Island",
+        "optional": true
+      },
+      {
+        "order": 4,
+        "name": "Diamora, Song of Death",
+        "area": "Singing Caverns",
+        "optional": false
+      },
+      {
+        "order": 5,
+        "name": "Scourge of the Skies",
+        "area": "Shrike Island",
+        "optional": false
+      },
+      {
+        "order": 6,
+        "name": "Captain Hartlin",
+        "area": "Journey's End",
+        "optional": false
+      },
+      {
+        "order": 7,
+        "name": "Omniphobia, Fear Manifest",
+        "area": "Journey's End",
+        "optional": false
+      },
+      {
+        "order": 8,
+        "name": "The Prisoner",
+        "area": "Solitary Confinement",
+        "optional": false
+      },
+      {
+        "order": 9,
+        "name": "Yama The White",
+        "area": "Halls of the Dead",
+        "optional": true
+      },
+      {
+        "order": 10,
+        "name": "Torvian, Hand of the Saviour",
+        "area": "Arastas",
+        "optional": false
+      },
+      {
+        "order": 11,
+        "name": "Benedictus, First Herald of Utopia",
+        "area": "The Excavation",
+        "optional": false
+      },
+      {
+        "order": 12,
+        "name": "Tavakai, Tukohama Chieftain",
+        "area": "Heart of the Tribe",
+        "optional": false
+      }
+    ]
+  }
+}

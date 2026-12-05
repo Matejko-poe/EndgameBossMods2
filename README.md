@@ -21,3 +21,7 @@ PoE 2 bosses are mostly undocumented, so the plugin first **records** fights, th
 
 ## Porting notes (PoE 1 -> PoE 2)
 See `PORTING.md`.
+
+## Data layout
+- `Data/bosses.json` - encounters (`act` / `campaignOrder` where it is a campaign boss; `measuredRun` holds what recordings showed).
+- `Data/campaign.json` - campaign bosses in story order per act (names/areas from poe2db; area ids only where known).

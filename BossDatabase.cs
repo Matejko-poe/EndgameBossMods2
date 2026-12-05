@@ -127,6 +127,8 @@ public class EncounterDef
     [JsonProperty("soakStyles")] public Dictionary<string, SoakStyle> SoakStyles { get; set; } = new();
     [JsonProperty("pickupHeuristic")] public bool PickupHeuristic { get; set; }
     [JsonProperty("manualOnly")] public bool ManualOnly { get; set; }
+    [JsonProperty("act")] public int? Act { get; set; }
+    [JsonProperty("campaignOrder")] public int? CampaignOrder { get; set; }
     [JsonProperty("id")] public string Id { get; set; }
     [JsonProperty("name")] public string Name { get; set; }
     [JsonProperty("arena")] public string Arena { get; set; }
