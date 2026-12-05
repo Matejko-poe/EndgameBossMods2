@@ -20,8 +20,6 @@ PoE 2 bosses are mostly undocumented, so the plugin first **records** fights, th
 ## Data status
 `Data/bosses.json` contains PoE 2 encounters taken from poe2db.tw (names, metadata paths, wiki skill ids and wiki cooldowns). **Nothing is measured yet.** `cooldownSec` is the skill-definition cooldown from the wiki, not a confirmed fight timer; "Next" bars are only shown for skills marked `timing: fixed`, which only happens after measurement. Area ids are empty (unknown) - encounters attach by path.
 
-## Porting notes (PoE 1 -> PoE 2)
-See `PORTING.md`.
 
 ## Data layout
 - `Data/bosses.json` - encounters (`act` / `campaignOrder` where it is a campaign boss; `measuredRun` holds what recordings showed).
