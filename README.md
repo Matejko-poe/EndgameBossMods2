@@ -26,3 +26,11 @@ See `PORTING.md`.
 ## Data layout
 - `Data/bosses.json` - encounters (`act` / `campaignOrder` where it is a campaign boss; `measuredRun` holds what recordings showed).
 - `Data/campaign.json` - campaign bosses in story order per act (names/areas from poe2db; area ids only where known).
+
+## Wiki import (demo timers and warnings)
+`Data/bosses.json` now holds ~60 PoE 2 bosses (campaign Acts 1-4, Trial of the Sekhemas / Chaos, plus recorded ones). Imported bosses attach automatically by metadata path (`bossPathHints`) the moment they appear.
+- Source: poe2db.tw skill blocks (`tools/wiki_import_data.py`, merged by `tools/build_wiki_encounters.py`). Only skills with a stated cooldown are stored; the full skill list is on the poe2db page of each boss.
+- **`wikiCooldownSec` is a lower bound**, not a real timer: recordings show real gaps are often 1.2-2x longer (e.g. Ice Shard wiki 6.5 s vs ~12 s seen). Demo bars are therefore grey and labelled "earliest next: <skill>" (`ShowWikiTimers`). Measured skills get a real `cooldownSec` later.
+- Every cast of a skill (imported or unknown) shows a keyword tag warning (ADDS / MOVE / AREA / PROJECTILES / SKILL) - see `WarnUnknownSkills`.
+- Area ids are unknown for all but a few areas; fill them from recordings (`areaId` in the first `area` record).
+- Entries marked in `measuredRun` come from our own recordings; everything else is wiki data of 2026-12-05 and may be outdated after patches.

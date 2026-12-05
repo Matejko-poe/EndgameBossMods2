@@ -86,5 +86,7 @@ public class EndgameBossModsSettings : ISettings
     public ToggleNode EngageOnSight { get; set; } = new(true);
     /// <summary>Show an on-screen warning (tag + readable skill name) for boss skills that are not in the database.</summary>
     public ToggleNode WarnUnknownSkills { get; set; } = new(true);
+    /// <summary>Grey demo bars "earliest next: skill" from wiki cooldowns (lower bounds, not measured timers).</summary>
+    public ToggleNode ShowWikiTimers { get; set; } = new(true);
     public ToggleNode DebugOverlay { get; set; } = new(false);
 }

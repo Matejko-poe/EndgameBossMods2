@@ -17,6 +17,8 @@ public class SkillDef
     [JsonProperty("instruction")] public string Instruction { get; set; }
     [JsonProperty("uber")] public string Uber { get; set; }
     [JsonProperty("cooldownSec")] public float? CooldownSec { get; set; }
+    /// <summary>Skill-definition cooldown from the wiki: a LOWER BOUND of the real gap, never a measured timer. Drives the grey "earliest next" demo bar only.</summary>
+    [JsonProperty("wikiCooldownSec")] public float? WikiCooldownSec { get; set; }
     [JsonProperty("uberCooldownSec")] public float? UberCooldownSec { get; set; }
     /// <summary>Measured regularity of the gap between casts: "fixed" (reliable, bar allowed), "variable" (random-looking) or "unknown" (too few casts).</summary>
     [JsonProperty("timing")] public string Timing { get; set; }

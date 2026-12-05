@@ -529,6 +529,18 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
                 _active.RemoveAll(a => a.Key == def.Key);
                 _active.Add(new ActiveTimer { Key = def.Key, Label = string.IsNullOrEmpty(def.Callout) ? def.Name : def.Callout, Start = now, Duration = def.CastSec.Value, Kind = def.Kind ?? "" });
             }
+            // wiki-only / unmeasured skill: readable warning + grey "earliest next cast" bar (lower bound from the wiki)
+            if (string.IsNullOrEmpty(def.Callout) && skillOn && Settings.WarnUnknownSkills.Value && Settings.ShowCallouts.Value)
+            {
+                var w = DescribeUnknownSkill(skillName);
+                if (w != null) { _currentCallout = w; _calloutUntil = now + 3f; }
+            }
+            if (def.WikiCooldownSec is > 0f && def.CooldownSec == null && skillOn && Settings.ShowWikiTimers.Value && Settings.ShowBars.Value)
+            {
+                var k = def.Key + "#wiki";
+                _active.RemoveAll(a => a.Key == k);
+                _active.Add(new ActiveTimer { Key = k, Label = "earliest next: " + (string.IsNullOrEmpty(def.Name) ? def.Key : def.Name), Start = now, Duration = def.WikiCooldownSec.Value, Kind = "wiki" });
+            }
             return;
         }
         // Not in the database: warn anyway, so unknown bosses are readable from their skill names alone.
