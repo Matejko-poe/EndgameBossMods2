@@ -531,6 +531,38 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
             }
             return;
         }
+        // Not in the database: warn anyway, so unknown bosses are readable from their skill names alone.
+        if (Settings.WarnUnknownSkills.Value && Settings.ShowCallouts.Value)
+        {
+            var w = DescribeUnknownSkill(skillName);
+            if (w != null) { _currentCallout = w; _calloutUntil = now + 3f; }
+        }
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex CamelSplit = new(@"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly string[] SkillPrefixes = { "SSM", "SOC", "EAS", "EAA", "MAS", "MAAS", "MPS", "GPS", "TC", "GT", "GS", "GA", "EG", "MD", "CGE", "DTT" };
+
+    /// <summary>
+    /// Readable warning from an internal skill id, e.g. HagBossIceSpearBarrage -> "BARRAGE: Hag Boss Ice Spear Barrage".
+    /// Keyword based (no numbers, no guessing about timing). Plain melee / intro actions return null (no warning).
+    /// </summary>
+    internal static string DescribeUnknownSkill(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        if (id.Contains("Melee", StringComparison.OrdinalIgnoreCase) || id.Contains("Engage", StringComparison.OrdinalIgnoreCase)
+            || id.Contains("EmptyAction", StringComparison.OrdinalIgnoreCase) || id.Equals("Move", StringComparison.OrdinalIgnoreCase)
+            || id.Contains("Idle", StringComparison.OrdinalIgnoreCase)) return null;
+        var core = id;
+        foreach (var pre in SkillPrefixes)
+            if (core.Length > pre.Length + 2 && core.StartsWith(pre, StringComparison.Ordinal) && char.IsUpper(core[pre.Length])) { core = core[pre.Length..]; break; }
+        var pretty = string.Join(' ', CamelSplit.Split(core));
+        string tag =
+            id.Contains("Summon", StringComparison.OrdinalIgnoreCase) || id.Contains("Raise", StringComparison.OrdinalIgnoreCase) || id.Contains("Hoard", StringComparison.OrdinalIgnoreCase) ? "ADDS" :
+            id.Contains("Charge", StringComparison.OrdinalIgnoreCase) || id.Contains("Dash", StringComparison.OrdinalIgnoreCase) || id.Contains("Leap", StringComparison.OrdinalIgnoreCase) || id.Contains("Teleport", StringComparison.OrdinalIgnoreCase) ? "MOVE" :
+            id.Contains("Slam", StringComparison.OrdinalIgnoreCase) || id.Contains("Nova", StringComparison.OrdinalIgnoreCase) || id.Contains("Wave", StringComparison.OrdinalIgnoreCase) || id.Contains("Explode", StringComparison.OrdinalIgnoreCase) || id.Contains("Detonate", StringComparison.OrdinalIgnoreCase) || id.Contains("Field", StringComparison.OrdinalIgnoreCase) || id.Contains("Spike", StringComparison.OrdinalIgnoreCase) ? "AREA" :
+            id.Contains("Barrage", StringComparison.OrdinalIgnoreCase) || id.Contains("Shard", StringComparison.OrdinalIgnoreCase) || id.Contains("Spear", StringComparison.OrdinalIgnoreCase) || id.Contains("Bomb", StringComparison.OrdinalIgnoreCase) || id.Contains("Fire", StringComparison.OrdinalIgnoreCase) ? "PROJECTILES" :
+            "SKILL";
+        return $"{tag}: {pretty}";
     }
 
 

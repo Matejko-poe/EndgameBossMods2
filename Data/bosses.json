@@ -25,7 +25,7 @@
       "bossPathHints": [
         "SwollenMiller/SwollenMillerBoss@"
       ],
-      "wikiMonsterLevel": null,
+      "wikiMonsterLevel": 68,
       "source": "https://poe2db.tw/us/The_Bloated_Miller (name, metadata); skills measured by the recorder",
       "phases": [],
       "stages": [],
@@ -81,7 +81,8 @@
               54.0
             ]
           },
-          "note": null
+          "note": null,
+          "wikiCooldownSec": 9
         },
         {
           "key": "slap",
@@ -168,7 +169,8 @@
               38.9
             ]
           },
-          "note": "Summons drowned zombies (Lumberjack, OneHandAxe/Unarmed variants)."
+          "note": "Summons drowned zombies (Lumberjack, OneHandAxe/Unarmed variants).",
+          "wikiCooldownSec": 12
         },
         {
           "key": "charge",
@@ -195,7 +197,8 @@
               45.0
             ]
           },
-          "note": null
+          "note": null,
+          "wikiCooldownSec": 8
         },
         {
           "key": "trample_combo",
@@ -226,7 +229,8 @@
               49.1
             ]
           },
-          "note": null
+          "note": null,
+          "wikiCooldownSec": 6
         },
         {
           "key": "combo2",
@@ -279,6 +283,222 @@
             "Visual slamCascade.ao (Act1_FOUR/SwollenMiller) seen at 11.0 s - which skill spawns it is not matched yet.",
             "Boss buffs: boss_base_tapering_damage_buff (<=7.8 s), disable_instant_teleports (50.4 s), was_heavy_stunned_recently (0.3 s).",
             "One 16% hit at 53.1 s with no hazard object nearby - source unidentified (probably a melee attack)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beira",
+      "name": "Beira of the Rotten Pack",
+      "act": 1,
+      "campaignOrder": 2,
+      "arena": "Clearfell (G1_2)",
+      "areaIds": [
+        "G1_2"
+      ],
+      "uberAreaIds": [],
+      "uberAreaLevel": null,
+      "manualOnly": false,
+      "bossPathHints": [
+        "Hags/UrchinHagBoss"
+      ],
+      "wikiMonsterLevel": 2,
+      "source": "https://poe2db.tw/us/Beira_of_the_Rotten_Pack (name, skill ids); skills measured by the recorder. Name matched via area + roster, not read in game.",
+      "phases": [],
+      "stages": [],
+      "skills": [
+        {
+          "key": "ice_shard",
+          "name": "Ice Shard (13 projectiles)",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": 6.5,
+          "measured": true,
+          "skillIdHint": "HagBossIceShard",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 11,
+            "gapsSec": [
+              14.1,
+              6.5,
+              8.5,
+              9.8,
+              15.7,
+              21.6,
+              17.4,
+              9.9
+            ]
+          },
+          "note": "Wiki: fires 13 projectiles, cooldown 6.5 s = shortest gap seen (6.5 s)."
+        },
+        {
+          "key": "corpse_detonate",
+          "name": "Corpse detonate",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": 10,
+          "measured": true,
+          "skillIdHint": "EGCarrionCroneCorpseDetonate",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 7,
+            "gapsSec": [
+              17.4,
+              18.4,
+              19.5,
+              17.4
+            ]
+          },
+          "note": "Observed gaps cluster at ~17-19.5 s (4 gaps, 2 fights): candidate fixed timer, needs a 3rd fight. Wiki cooldown 10 s."
+        },
+        {
+          "key": "ice_spear_barrage",
+          "name": "Ice Spear Barrage",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": null,
+          "measured": true,
+          "skillIdHint": "HagBossIceSpearBarrage",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 9,
+            "gapsSec": [
+              12.9,
+              9.7,
+              5.4,
+              5.3,
+              14.2,
+              7.4
+            ]
+          },
+          "note": "Wiki cast 3.5 s. Gaps vary 5-14 s."
+        },
+        {
+          "key": "wolf_summon",
+          "name": "Wolf summon",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": 25,
+          "measured": true,
+          "skillIdHint": "GTCarrionCroneWolfSummon",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 4,
+            "gapsSec": [
+              31.1
+            ]
+          },
+          "note": "Adds: rotten wolves (RottenWolf*, RottenWolfHagSummonedDead)."
+        },
+        {
+          "key": "ice_spike_field",
+          "name": "Ice spike field",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": 15,
+          "measured": true,
+          "skillIdHint": "GTCarrionCroneIceSpikeField",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 3,
+            "gapsSec": [
+              24.8
+            ]
+          },
+          "note": "Visual IceSpikeMarker.ao appears before IceSpike.ao (ground marker)."
+        },
+        {
+          "key": "frost_waves",
+          "name": "Frost waves",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": 11,
+          "measured": true,
+          "skillIdHint": "GTCarrionCroneFrostWaves",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 3,
+            "gapsSec": []
+          },
+          "note": "Visuals iceWaveBuildUp.ao then magic_wave.ao; spawns MDCarrionCroneWave."
+        },
+        {
+          "key": "melee",
+          "name": "Melee",
+          "kind": "unknown",
+          "callout": null,
+          "instruction": null,
+          "cooldownSec": null,
+          "castSec": null,
+          "wikiCooldownSec": null,
+          "measured": true,
+          "skillIdHint": "MeleeAtAnimationSpeedUnique",
+          "timing": "unknown",
+          "uberTiming": "unknown",
+          "gapStats": {
+            "fights": 2,
+            "casts": 1,
+            "gapsSec": []
+          },
+          "note": null
+        }
+      ],
+      "immuneWindows": [],
+      "hpTriggers": [],
+      "introSec": null,
+      "introUberSec": null,
+      "soakPaths": [],
+      "dangerPaths": [],
+      "travelPaths": [],
+      "measuredRun": [
+        {
+          "date": "2026-12-05",
+          "fights": 2,
+          "player": "level ~2, 62 hp",
+          "bossHp": 464,
+          "fightSec": [
+            57.8,
+            30.0
+          ],
+          "recording": "auto_G1_2_20261205_204011, auto_G1_2_20261205_204116 (not in repo)",
+          "observations": [
+            "Boss is briefly not attackable at the start (no_players_in_range_immunity, ~1-2.6 s) until the player is near.",
+            "No phase/immunity toggles during the fight; skill order is mixed (no fixed rotation visible).",
+            "Wiki cooldowns are LOWER BOUNDS, not the real timers: e.g. Ice Shard wiki 6.5 s, observed median 12 s; Wolf summon wiki 25 s, observed 31 s; Corpse detonate wiki 10 s, observed ~18 s.",
+            "In fight 2 the boss died at 31.8 s and a second version (UrchinHagBossCampaignSTANDALONE, buff ritual_monster_emerge) appeared at 53.1 s after a Ritual shrine pulse (shrine_activatepulse_boss.ao at 36 s) - that is a Ritual altar re-summon, not a boss phase.",
+            "Ritual-summoned boss reused the same skill set (CorpseDetonate, IceShard, IceSpearBarrage, WolfSummon, FrostWaves).",
+            "Visual warnings seen before ground effects: IceSpikeMarker.ao, iceWaveBuildUp.ao.",
+            "Many 'hit' records have no hazard nearby (projectile hits); the source of damage is the projectile skills above."
           ]
         }
       ]

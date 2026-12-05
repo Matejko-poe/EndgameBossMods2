@@ -84,5 +84,7 @@ public class EndgameBossModsSettings : ISettings
     public ToggleNode AutoScanBossPaths { get; set; } = new(true);
     /// <summary>Start fast (100 ms) recording the moment any unique/boss is loaded, regardless of distance.</summary>
     public ToggleNode EngageOnSight { get; set; } = new(true);
+    /// <summary>Show an on-screen warning (tag + readable skill name) for boss skills that are not in the database.</summary>
+    public ToggleNode WarnUnknownSkills { get; set; } = new(true);
     public ToggleNode DebugOverlay { get; set; } = new(false);
 }
