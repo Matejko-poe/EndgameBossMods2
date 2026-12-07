@@ -131,6 +131,7 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
         _bosses.Clear(); _lastSkill.Clear(); _lastHpStep.Clear(); _spawned.Clear();
         _spawnCountByPath.Clear(); _lastBuffs.Clear(); _lastAttackable.Clear(); _lastBossBuffs.Clear(); _hpHistory.Clear(); _focusId = 0; _engaged = false; _immuneSince.Clear(); _wasAttackable.Clear(); _immuneHistory.Clear(); _evCount.Clear(); _seenSpawn.Clear(); _pickupSeen.Clear(); _travel.Clear(); _laneBalls.Clear(); _safeSpot = null; _travelFirst.Clear(); _travelLogged.Clear(); _visCache.Clear(); _prevHp = -1; _soakMem.Clear(); _soakLogged.Clear(); _effectVisSeen.Clear(); _stageIdx = 0; _firstBossSeen = 0; _ended = false; _endedAt = 0; _deadSince = 0; _nextSnap = 0; _stats.Clear(); _targets.Clear(); _bossInfo.Clear();
         _currentCallout = "";
+        ClearZones();
 
         _areaId = area?.Area?.Id ?? "";
         _areaLevel = area?.RealLevel ?? 0;
@@ -338,10 +339,12 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
 
     public override void Tick()
     {
+        SyncPause();
         if (!Settings.Enable.Value || !GameController.InGame)
             return;
         if (Settings.ScanKey.PressedOnce()) ToggleManualScan();
         if (Settings.TestKey.PressedOnce()) ToggleTestMode();
+        UpdateZones();   // independent of the active encounter: several bosses per area all get their zones
         if (_enc == null)
             return;
 
@@ -1176,6 +1179,7 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
             if (Vector3N.Distance(pos, _playerPos) < radiusWorld + 3 * GridToWorld) near = true;
             if (Settings.DrawInWorld.Value)
             {
+                FillArc(dl, camera, pos, 0, radiusWorld, 0, MathF.Tau);
                 var prev = Vector2N.Zero;
                 for (int i = 0; i <= 24; i++)
                 {
@@ -1591,8 +1595,9 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
 
     public override void Render()
     {
+        SyncPause();
         var preview = Settings.PreviewBars.Value && Now < _previewUntil;
-        if (!Settings.Enable.Value || !GameController.InGame || (_enc == null && !preview && !_testMode)) return;
+        if (!Settings.Enable.Value || !GameController.InGame || (_enc == null && !preview && !_testMode && _circles.Count == 0)) return;
 
         var camera = GameController.IngameState.Camera;
         var rect = GameController.Window.GetWindowRectangle() with { Location = System.Numerics.Vector2.Zero };
@@ -1604,6 +1609,7 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
             ImGuiWindowFlags.NoScrollWithMouse | ImGuiWindowFlags.NoSavedSettings |
             ImGuiWindowFlags.NoFocusOnAppearing | ImGuiWindowFlags.NoBringToFrontOnFocus | ImGuiWindowFlags.NoBackground);
         var dl = ImGui.GetWindowDrawList();
+        DrawGroundCircles(dl, camera);
 
         if (_testMode)
         {
@@ -1614,7 +1620,7 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
 
         if (_enc == null)
         {
-            DrawPreviewBars(dl, rect);
+            if (preview) DrawPreviewBars(dl, rect);
             ImGui.End();
             return;
         }

@@ -266,6 +266,23 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "skill": "SwollenMillerSlam",
+          "source": "current",
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.5,
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [8.0],
+          "length": 90.0,
+          "delay": 1.0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "PLACEHOLDER half width, length (grid units) and delay. Seen 2026-12-07 (live read): destination {1234,1227} = player position, boss at (1179,1239)."
+        }
+      ],
       "travelPaths": [],
       "measuredRun": [
         {
@@ -479,6 +496,46 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "source": "entity",
+          "path": "InvisibleFire/MDCarrionCroneWave",
+          "shape": "line",
+          "awayFromBoss": true,
+          "label": "",
+          "radii": [5.0],
+          "length": 65,
+          "delay": 0,
+          "measured": false,
+          "note": "Frost waves (GTCarrionCroneFrostWaves): about 8 wave objects per cast, each travels straight away from the boss (recording 2026-12-07). Half width and length are placeholders."
+        },
+        {
+          "skill": "HagBossIceShard",
+          "source": "current",
+          "shape": "fan",
+          "height": 165,
+          "autoHeight": true,
+          "label": "",
+          "count": 13,
+          "angle": 156,
+          "offsets": [52.5, 40.1, 27.6, 15.6, -0.8, -18.0, -34.8, -51.7, -66.0, -80.3, -93.3, -106.4, -111.1],
+          "length": 160,
+          "radii": [2.0],
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Fan toward the cast aim point. 13 shards per volley, off-centre (3 recorded volleys 2026-12-07). Offsets measured from 2 recorded volleys (shard events). Travel 150 grid. Half width and duration are placeholders."
+        },
+        {
+          "skill": "HagBossIceShard",
+          "source": "projectile",
+          "hidden": true,
+          "delay": 0,
+          "note": "Not drawn: writes each real shard angle to the recording ('shard' events) to calibrate the fan."
+        }
+      ],
       "travelPaths": [],
       "measuredRun": [
         {
@@ -795,6 +852,123 @@
       ],
       "wikiMonsterLevel": 5,
       "source": "https://poe2db.tw/us/The_Rust_King (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "RustKingSwordRainEAA",
+          "source": "current",
+          "shape": "line",
+          "label": "SWORD RAIN",
+          "radii": [12],
+          "length": 70,
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Frontal rectangle aimed at CurrentAction destination. radii (half width) and length are guesses."
+        },
+        {
+          "skill": "RustKingHurricaneProjectile",
+          "source": "current",
+          "shape": "fan",
+          "label": "HURRICANE",
+          "offsets": [0, 45, 90, 135, 180, 225, 270, 315],
+          "originBack": 3.8,
+          "length": 80,
+          "radii": [2],
+          "height": 100,
+          "delay": 6,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "8 shards 45 deg apart, one along the aim, spreading from ~3.8 grid behind the boss centre (one paused frame). length and radii are guesses."
+        },
+        {
+          "skill": "RustKingClawCascadeEDSNear",
+          "source": "detached",
+          "shape": "circle",
+          "label": "CLAW",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "Guessed name: only Medium and Far were seen in the paused frame."
+        },
+        {
+          "skill": "RustKingClawCascadeEDSMedium",
+          "source": "detached",
+          "shape": "circle",
+          "label": "CLAW",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "One detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingClawCascadeEDSFar",
+          "source": "detached",
+          "shape": "circle",
+          "label": "CLAW",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "One detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingMeleeCombo",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO",
+          "radii": [30],
+          "angle": 100,
+          "delay": 2,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Frontal melee aimed at CurrentAction destination. radii (reach), angle and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSNear",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSMedium",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSFar",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSExtended",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -906,6 +1080,47 @@
       ],
       "wikiMonsterLevel": 15,
       "source": "https://poe2db.tw/us/The_Rotten_Druid (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "MMSFungusBehemothProjectile",
+          "source": "projectile",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "Barrage mortars: circle at each projectile's landing point while it is in flight. radius is a guess."
+        },
+        {
+          "skill": "GPSFungusBehemothTreeTrunk",
+          "source": "current",
+          "delay": 3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.5,
+          "measured": false,
+          "shape": "line",
+          "label": "BOULDER",
+          "radii": [8],
+          "length": 0,
+          "note": "Throw path, ends at the aim point (length 0). radii (half width) and lockAt are guesses."
+        },
+        {
+          "skill": "GPSFungusBehemothTreeTrunk",
+          "source": "current",
+          "delay": 3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.5,
+          "measured": false,
+          "shape": "circle",
+          "label": "",
+          "radii": [12],
+          "note": "Landing spot at the CurrentAction destination. radius and lockAt are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -1002,6 +1217,40 @@
         "BitterGuyBoss"
       ],
       "wikiMonsterLevel": 7,
+      "groundCircles": [
+        {
+          "skill": "BitterGuySlamIntro",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM FRONT",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 0,
+          "delay": 1.2,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuySlamIntro",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM BACK",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 180,
+          "delay": 2.2,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        }
+      ],
       "source": "https://poe2db.tw/us/Lachlann_of_Endless_Lament (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
       "phases": [],
       "stages": [],
@@ -1194,6 +1443,31 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "skill": "GSWifeMonsterDelayedBlast",
+          "source": "detached",
+          "shape": "circle",
+          "label": "BLAST",
+          "radii": [27],
+          "delay": 1.35,
+          "chainGapSec": 4.0,
+          "measured": false,
+          "latestOnly": false,
+          "note": "One GS detached action per blast at its real position. radii and delay are not measured."
+        },
+        {
+          "skill": "GSWifeMonsterDelayedBlastLarge",
+          "source": "detached",
+          "shape": "circle",
+          "label": "BIG BLAST",
+          "radii": [36],
+          "delay": 1.5,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Last, large blast of the chain. radius and delay are not measured."
+        }
+      ],
       "measuredRun": []
     },
     {
@@ -1930,6 +2204,51 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "source": "entity",
+          "path": "Baron/Objects/BaronCorruptWolfFormIcicle",
+          "shape": "circle",
+          "label": "ICE",
+          "radii": [8.0],
+          "delay": 2.0,
+          "measured": false,
+          "note": "PLACEHOLDER radius (grid units) and explosion delay. Seen 2026-12-07 (live read): about two dozen entities of type None."
+        },
+        {
+          "skill": "GSBaronCorruptWolfMoonbeamRed",
+          "source": "detached",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "circle",
+          "label": "BLOOD BEAM",
+          "radii": [10.0],
+          "delay": 1.5,
+          "measured": false,
+          "note": "Blood version of the moonbeams (cast EASBaronCorruptWolfMoonbeamsRed), same behaviour per player. PLACEHOLDER radius and delay. Seen 2026-12-07: 9 DetachedActions entries."
+        },
+        {
+          "skill": "GABaronBossFogDash",
+          "source": "detached",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "line",
+          "label": "DASH",
+          "radii": [8.0],
+          "delay": 1.0,
+          "measured": false,
+          "note": "PLACEHOLDER half width (grid units) and delay. Seen 2026-12-07 (live read, paused mid-charge): live wolf DetachedActions GABaronBossFogDash -> {2494,327} while the wolf read at (2495,219). Repeats about every 4 s (player observation)."
+        },
+        {
+          "skill": "GSBaronCorruptWolfMoonbeam",
+          "source": "detached",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "circle",
+          "label": "BEAM",
+          "radii": [10.0],
+          "delay": 1.5,
+          "measured": false,
+          "note": "PLACEHOLDER radius (grid units) and delay. Seen 2026-12-07 (live read): wolf form casts EASBaronCorruptWolfMoonbeams; 9 DetachedActions entries GSBaronCorruptWolfMoonbeam, one point per beam, no entities."
+        }
+      ],
       "measuredRun": []
     },
     {

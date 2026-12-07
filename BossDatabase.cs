@@ -148,6 +148,8 @@ public class EncounterDef
     /// <summary>Danger paths that are only drawn as small dots (already active objects), not as big circles.</summary>
     /// <summary>Projectile-like entities whose flight path is known in advance (Positioned.TravelStart/TravelTarget): draw where they land ("landing") or the lane they fly along ("lane").</summary>
     [JsonProperty("travelPaths")] public List<TravelDef> TravelPaths { get; set; } = new();
+    /// <summary>Zones aimed at a ground point, read from actor actions (no entity exists for them).</summary>
+    [JsonProperty("groundCircles")] public List<GroundCircleDef> GroundCircles { get; set; } = new();
     [JsonProperty("dangerDots")] public List<string> DangerDots { get; set; } = new();
     [JsonProperty("dangerVisuals")] public List<string> DangerVisuals { get; set; } = new();
 
