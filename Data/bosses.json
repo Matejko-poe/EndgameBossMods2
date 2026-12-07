@@ -1968,6 +1968,122 @@
         "GuillotineExecutioner/GuillotineExecutioner"
       ],
       "wikiMonsterLevel": 13,
+      "dangerVisuals": [],
+      "groundCircles": [
+        {
+          "skill": "GAExecutionerMegaSlam",
+          "source": "current",
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.44,
+          "shape": "circle",
+          "label": "MEGA SLAM",
+          "radii": [
+            40
+          ],
+          "length": 90.0,
+          "maxRange": 30,
+          "holdWhileCasting": true,
+          "delay": 1.0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on the hit spot, kept within maxRange of the boss along the aim. radius and range from the user; delay is a guess; lockAt measured."
+        },
+        {
+          "skill": "GuillotineDrop",
+          "source": "entity",
+          "path": "Metadata/Effects/ServerResumingEffect",
+          "shape": "circle",
+          "label": "DROP",
+          "radii": [
+            30
+          ],
+          "delay": 0,
+          "measured": true,
+          "note": "Ground marker of the guillotine drop (guillotine_drop_marker.ao), drawn while it exists. Radius set by the user."
+        },
+        {
+          "skill": "MAASExecutionerBossTriggerSlam",
+          "source": "current",
+          "shape": "line",
+          "label": "TRIGGER SLAM",
+          "radii": [
+            8
+          ],
+          "length": 90,
+          "delay": 1.0,
+          "lockAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line slam like the Bloated Miller's (per user). Sizes, delay and lockAt copied from it, not measured."
+        },
+        {
+          "skill": "CrossbowMark",
+          "source": "entity",
+          "path": "Metadata/Effects/ServerEffect",
+          "visual": "xbow_marker",
+          "shape": "circle",
+          "label": "ARROW",
+          "radii": [
+            16
+          ],
+          "delay": 0,
+          "measured": true,
+          "note": "Ground mark of the fire arrows. Radius set by the user."
+        },
+        {
+          "skill": "EAAExecutionerLeapSlam",
+          "source": "current",
+          "shape": "circle",
+          "label": "LEAP",
+          "radii": [
+            25
+          ],
+          "maxRange": 57,
+          "delay": 2.7,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Landing spot. Leap distance (about 57) and timing (about 2.8 s) from recordings; radius is a guess."
+        },
+        {
+          "skill": "GAExecutionerReverseSlam",
+          "source": "current",
+          "shape": "cone",
+          "angle": 30,
+          "label": "REVERSE SLAM",
+          "radii": [
+            120
+          ],
+          "delay": 1.2,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone after landing, aimed at CurrentAction destination (toward the player, per user). Length, angle and delay are guesses."
+        },
+        {
+          "skill": "EAAExecutionerLeapSlam",
+          "source": "current",
+          "shape": "cone",
+          "atAim": true,
+          "angle": 30,
+          "label": "",
+          "radii": [
+            120
+          ],
+          "maxRange": 57,
+          "delay": 2.7,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Forward cone from the landing spot, same size as the reverse slam."
+        }
+      ],
       "source": "https://poe2db.tw/us/The_Executioner (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
       "phases": [],
       "stages": [],
@@ -2333,10 +2449,14 @@
           "path": "Baron/Objects/BaronCorruptWolfFormIcicle",
           "shape": "circle",
           "label": "ICE",
-          "radii": [8.0],
-          "delay": 2.0,
+          "radii": [
+            8.0
+          ],
+          "goneAnim": "2", "waveSec": 3.1,
+          "delay": 3.2,
+          "hideAfter": 3.5,
           "measured": false,
-          "note": "PLACEHOLDER radius (grid units) and explosion delay. Seen 2026-12-07 (live read): about two dozen entities of type None."
+          "note": "A wave explodes about 3.2 s after its first icicle appears; the animation switching to 2 is the explosion. Radius is an estimate."
         },
         {
           "skill": "GSBaronCorruptWolfMoonbeamRed",
@@ -2344,21 +2464,29 @@
           "caster": "Baron/BaronBossCorruptedWolfForm",
           "shape": "circle",
           "label": "BLOOD BEAM",
-          "radii": [10.0],
-          "delay": 1.5,
+          "radii": [
+            10.0
+          ],
+          "delay": 0.95,
+          "hideAfter": 0.95,
           "measured": false,
           "note": "Blood version of the moonbeams (cast EASBaronCorruptWolfMoonbeamsRed), same behaviour per player. PLACEHOLDER radius and delay. Seen 2026-12-07: 9 DetachedActions entries."
         },
         {
-          "skill": "GABaronBossFogDash",
-          "source": "detached",
-          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "source": "entity",
+          "path": "Metadata/Effects/SleepableServerEffect",
+          "visual": "BaronPhase3FogClone",
           "shape": "line",
+          "facing": true,
           "label": "DASH",
-          "radii": [8.0],
-          "delay": 1.0,
+          "radii": [
+            8
+          ],
+          "length": 120,
+          "repeatSec": 4.0,
+          "delay": 0,
           "measured": false,
-          "note": "PLACEHOLDER half width (grid units) and delay. Seen 2026-12-07 (live read, paused mid-charge): live wolf DetachedActions GABaronBossFogDash -> {2494,327} while the wolf read at (2495,219). Repeats about every 4 s (player observation)."
+          "note": "Fog dash: lane from the charging clone effect along its facing. Half width and length are guesses."
         },
         {
           "skill": "GSBaronCorruptWolfMoonbeam",
@@ -2366,10 +2494,135 @@
           "caster": "Baron/BaronBossCorruptedWolfForm",
           "shape": "circle",
           "label": "BEAM",
-          "radii": [10.0],
-          "delay": 1.5,
+          "radii": [
+            10.0
+          ],
+          "delay": 0.95,
+          "hideAfter": 0.95,
           "measured": false,
           "note": "PLACEHOLDER radius (grid units) and delay. Seen 2026-12-07 (live read): wolf form casts EASBaronCorruptWolfMoonbeams; 9 DetachedActions entries GSBaronCorruptWolfMoonbeam, one point per beam, no entities."
+        },
+        {
+          "skill": "GABaronHumanEpicThrust",
+          "source": "current",
+          "shape": "line",
+          "label": "EPIC THRUST",
+          "radii": [
+            8
+          ],
+          "length": 115,
+          "facing": true,
+          "delay": 1.5,
+          "lockAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing: the destination is fixed at cast start while he keeps turning until about 0.4. Half width, length and delay are guesses."
+        },
+        {
+          "skill": "MASBaronBossBackwardsChargeCleave",
+          "source": "current",
+          "shape": "circle",
+          "onCaster": true,
+          "label": "CIRCLE SLASH",
+          "radii": [
+            68
+          ],
+          "delay": 0.8,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle slash after the impale dash (its own skill); follows the boss. Radius from the user's estimate, delay is a guess."
+        },
+        {
+          "skill": "EAABaronHumanLacerateSlam",
+          "source": "current",
+          "shape": "cone",
+          "angle": 40,
+          "label": "LACERATE",
+          "radii": [
+            95
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Cone toward CurrentAction destination. Angle (40) and length (95) measured from the BaronHumanFormIceWall objects of one recorded cast; delay is a guess."
+        },
+        {
+          "skill": "TCBaronBossHumanImpale",
+          "source": "current",
+          "shape": "line",
+          "label": "IMPALE",
+          "radii": [
+            8
+          ],
+          "length": 0,
+          "oncePerCast": true,
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Dash lane from the start to CurrentAction destination (the dash end). One zone for all animation stages. Half width and delay are guesses."
+        },
+        {
+          "skill": "EAABaronWolfBloodTeleSlam",
+          "source": "current",
+          "shape": "circle",
+          "onCaster": true,
+          "label": "TELE SLAM",
+          "radii": [
+            38
+          ],
+          "delay": 2.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "oncePerCast": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle around the boss, following him: he teleports mid-cast (about 1.7 s in) and slams where he reappears. Radius and delay are guesses."
+        },
+        {
+          "skill": "EAABaronCorruptWolfBloodTeleSlam",
+          "source": "current",
+          "shape": "circle",
+          "onCaster": true,
+          "label": "TELE SLAM",
+          "radii": [
+            38
+          ],
+          "delay": 2.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "oncePerCast": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Wolf-form version of the tele slam; same radius and delay, not measured.",
+          "caster": "Baron/BaronBossCorruptedWolfForm"
+        },
+        {
+          "skill": "GSBaronBossColdBreathChannel",
+          "source": "current",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "cone", "angle": 45,
+          "label": "COLD BREATH",
+          "radii": [
+            90
+          ],
+          "length": 90,
+          "delay": 1.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "oncePerCast": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Frontal cone toward CurrentAction destination, size set by the user. Delay is a guess."
         }
       ],
       "measuredRun": []
