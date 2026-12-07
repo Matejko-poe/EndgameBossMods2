@@ -23,8 +23,8 @@ for (id_, name, act, order, area, lvl, hint, slug, skills) in D:
                    "measured": False, "skillIdHint": sid, "timing": "unknown", "uberTiming": "unknown"})
     e = {"id": id_, "name": name, "act": act if isinstance(act, int) else None, "campaignOrder": order or None,
          "arena": area, "areaIds": [], "uberAreaIds": [], "uberAreaLevel": None, "manualOnly": True,
-         "bossPathHints": [hint], "wikiMonsterLevel": lvl,
-         "source": "https://poe2db.tw/us/" + slug + " (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+         "bossPathHints": [hint] if hint else [], "wikiMonsterLevel": lvl,
+         "source": ("https://poe2db.tw/us/" + slug if slug else "https://poe2db.tw/us/Act_" + str(act)) + (" (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)" if skills else " (name/area only; skill list not imported)"),
          "phases": [], "stages": [], "skills": sk, "immuneWindows": [], "hpTriggers": [], "introSec": None,
          "introUberSec": None, "soakPaths": [], "dangerPaths": [], "measuredRun": []}
     if not isinstance(act, int): e["content"] = act

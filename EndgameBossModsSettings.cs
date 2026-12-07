@@ -88,5 +88,7 @@ public class EndgameBossModsSettings : ISettings
     public ToggleNode WarnUnknownSkills { get; set; } = new(true);
     /// <summary>Grey demo bars "earliest next: skill" from wiki cooldowns (lower bounds, not measured timers).</summary>
     public ToggleNode ShowWikiTimers { get; set; } = new(true);
+    /// <summary>Hide grey wiki bars shorter than this (short cooldowns only add noise).</summary>
+    public RangeNode<int> WikiTimerMinSec { get; set; } = new(8, 0, 40);
     public ToggleNode DebugOverlay { get; set; } = new(false);
 }

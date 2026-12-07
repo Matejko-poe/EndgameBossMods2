@@ -535,7 +535,7 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
                 var w = DescribeUnknownSkill(skillName);
                 if (w != null) { _currentCallout = w; _calloutUntil = now + 3f; }
             }
-            if (def.WikiCooldownSec is > 0f && def.CooldownSec == null && skillOn && Settings.ShowWikiTimers.Value && Settings.ShowBars.Value)
+            if (def.WikiCooldownSec is > 0f && def.WikiCooldownSec >= Settings.WikiTimerMinSec.Value && def.CooldownSec == null && skillOn && Settings.ShowWikiTimers.Value && Settings.ShowBars.Value)
             {
                 var k = def.Key + "#wiki";
                 _active.RemoveAll(a => a.Key == k);
@@ -568,11 +568,16 @@ public partial class EndgameBossMods : BaseSettingsPlugin<EndgameBossModsSetting
         foreach (var pre in SkillPrefixes)
             if (core.Length > pre.Length + 2 && core.StartsWith(pre, StringComparison.Ordinal) && char.IsUpper(core[pre.Length])) { core = core[pre.Length..]; break; }
         var pretty = string.Join(' ', CamelSplit.Split(core));
+        bool Has(params string[] ks) { foreach (var k in ks) if (id.Contains(k, StringComparison.OrdinalIgnoreCase)) return true; return false; }
+        // Order matters: minions/revive first, then combined leap+slam, then area, beams, projectiles, movement.
         string tag =
-            id.Contains("Summon", StringComparison.OrdinalIgnoreCase) || id.Contains("Raise", StringComparison.OrdinalIgnoreCase) || id.Contains("Hoard", StringComparison.OrdinalIgnoreCase) ? "ADDS" :
-            id.Contains("Charge", StringComparison.OrdinalIgnoreCase) || id.Contains("Dash", StringComparison.OrdinalIgnoreCase) || id.Contains("Leap", StringComparison.OrdinalIgnoreCase) || id.Contains("Teleport", StringComparison.OrdinalIgnoreCase) ? "MOVE" :
-            id.Contains("Slam", StringComparison.OrdinalIgnoreCase) || id.Contains("Nova", StringComparison.OrdinalIgnoreCase) || id.Contains("Wave", StringComparison.OrdinalIgnoreCase) || id.Contains("Explode", StringComparison.OrdinalIgnoreCase) || id.Contains("Detonate", StringComparison.OrdinalIgnoreCase) || id.Contains("Field", StringComparison.OrdinalIgnoreCase) || id.Contains("Spike", StringComparison.OrdinalIgnoreCase) ? "AREA" :
-            id.Contains("Barrage", StringComparison.OrdinalIgnoreCase) || id.Contains("Shard", StringComparison.OrdinalIgnoreCase) || id.Contains("Spear", StringComparison.OrdinalIgnoreCase) || id.Contains("Bomb", StringComparison.OrdinalIgnoreCase) || id.Contains("Fire", StringComparison.OrdinalIgnoreCase) ? "PROJECTILES" :
+            Has("Minion", "Summon", "Raise", "Hoard", "Revive", "Resurrect") ? "ADDS" :
+            Has("Leap", "Jump") && Has("Slam", "Stomp") ? "JUMP+AREA" :
+            Has("Slam", "Nova", "Wave", "Explode", "Detonate", "Field", "Spike", "Geyser", "Cascade", "Stomp") ? "AREA" :
+            Has("Beam", "Laser", "Breath", "Flamethrower") ? "BEAM" :
+            Has("Barrage", "Shard", "Spear", "Bomb", "Fire", "Throw", "Grenade", "Cannon", "Orb", "Ball", "Mortar") ? "PROJECTILES" :
+            Has("Charge", "Dash", "Leap", "Jump", "Teleport", "Dodge") ? "MOVE" :
+            Has("Enrage") ? "ENRAGE" :
             "SKILL";
         return $"{tag}: {pretty}";
     }
