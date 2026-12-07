@@ -1217,6 +1217,7 @@
         "BitterGuyBoss"
       ],
       "wikiMonsterLevel": 7,
+      "dangerVisuals": ["BitterGuy_Boss/ice_skill"],
       "groundCircles": [
         {
           "skill": "BitterGuySlamIntro",
@@ -1249,6 +1250,55 @@
           "latestOnly": true,
           "measured": false,
           "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuySlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM FRONT",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 0,
+          "delay": 1.2,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuySlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM BACK",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 180,
+          "delay": 2.2,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuyBrutusSlam",
+          "source": "current",
+          "shape": "cone",
+          "label": "LONG SLAM",
+          "radii": [
+            100
+          ],
+          "angle": 20,
+          "delay": 1.5,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Narrow cone aimed at CurrentAction destination (matches the boss facing). Length from the user's estimate, angle and delay are guesses."
         }
       ],
       "source": "https://poe2db.tw/us/Lachlann_of_Endless_Lament (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
@@ -1706,6 +1756,79 @@
         "VoodooKing/VoodooKingBoss"
       ],
       "wikiMonsterLevel": 11,
+      "groundCircles": [
+        {
+          "skill": "GPSVoodooKingBugBomb",
+          "source": "current",
+          "label": "",
+          "delay": 3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "shape": "circle",
+          "radii": [
+            15
+          ],
+          "note": "Where the bomb goes: CurrentAction destination. Radius is a guess."
+        },
+        {
+          "skill": "GPSVoodooKingBugBomb",
+          "source": "projectile",
+          "shape": "line",
+          "label": "",
+          "radii": [
+            8
+          ],
+          "delay": 0,
+          "measured": false,
+          "note": "Flight path from the projectile's own TravelStart to TravelTarget. Half width is a guess.",
+          "length": 0
+        },
+        {
+          "skill": "GPSVoodooKingBugBomb",
+          "source": "projectile",
+          "shape": "circle",
+          "label": "BUG BOMB",
+          "radii": [
+            15
+          ],
+          "delay": 0,
+          "measured": false,
+          "note": "Landing point while the object flies, if it carries a travel target (not verified)."
+        },
+        {
+          "skill": "GAVoodooKingVineSlam",
+          "source": "current",
+          "shape": "cone",
+          "angle": 360,
+          "label": "VINE SLAM",
+          "radii": [
+            30
+          ],
+          "delay": 1.5,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Hits around the boss: a 360 degree cone is a circle centred on the caster (the destination is the target, not the centre). Radius and delay are guesses."
+        },
+        {
+          "skill": "GTVoodooKingVineCascade",
+          "source": "current",
+          "shape": "cone",
+          "angle": 20,
+          "label": "VINE CASCADE",
+          "radii": [
+            55
+          ],
+          "delay": 1.5,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Frontal narrow cone aimed at CurrentAction destination. Length from the user's estimate, angle and delay are guesses."
+        }
+      ],
       "source": "https://poe2db.tw/us/The_King_in_the_Mists (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
       "phases": [],
       "stages": [],
