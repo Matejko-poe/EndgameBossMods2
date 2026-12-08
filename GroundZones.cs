@@ -78,7 +78,7 @@ public partial class EndgameBossMods
 
     private void ClearZones()
     {
-        _nextRepeat.Clear(); _circles.Clear(); _circleCasts.Clear(); _circleProg.Clear(); _circleDetached.Clear(); _zoneBosses.Clear(); _nextZoneMatch = 0;
+        _nextRepeat.Clear(); _circles.Clear(); _circleCasts.Clear(); _circleProg.Clear(); _circleDetached.Clear(); _bornDuring.Clear(); _zoneBosses.Clear(); _nextZoneMatch = 0;
     }
 
     private void UpdateZones()
@@ -201,10 +201,25 @@ public partial class EndgameBossMods
         if (_circleDetached.Count > 2000) _circleDetached.Clear();
     }
 
+    private readonly Dictionary<uint, string> _bornDuring = new();   // object id -> skill a boss was casting when it first appeared
+
+    private readonly Dictionary<GroundCircleDef, double> _castSeen = new();   // "whileCasting": when the cast was last running
+
     private void ScanEntityCircles(GroundCircleDef def, List<Entity> bosses, double now)
     {
         if (string.IsNullOrEmpty(def.Path)) return;
+        // "whileCasting": objects that lie around harmlessly until a boss casts the skill that sets them off
+        if (def.WhileCasting)
+        {
+            if (bosses.Any(b => b.IsValid && b.GetComponent<Actor>()?.CurrentAction?.Skill?.Name == def.Skill)) _castSeen[def] = now;
+            else if (!_castSeen.TryGetValue(def, out var cast) || now - cast > def.LingerSec)
+            {
+                _circles.RemoveAll(c => c.Def == def);
+                return;
+            }
+        }
         var present = new HashSet<uint>();
+        var ends = new List<Entity>();   // "link"
         foreach (var kind in new[] { EntityType.None, EntityType.Effect, EntityType.Monster, EntityType.MiscellaneousObjects })
         {
             List<Entity> list;
@@ -213,7 +228,17 @@ public partial class EndgameBossMods
             {
                 if (!e.IsValid || !(e.Path ?? "").Contains(def.Path, StringComparison.Ordinal)) continue;
                 if (!string.IsNullOrEmpty(def.Visual) && !VisualOf(e).Contains(def.Visual, StringComparison.OrdinalIgnoreCase)) continue;
+                if (def.AliveOnly && !e.IsAlive) continue;
+                if (def.BornDuring.Count > 0 || def.NotBornDuring.Count > 0)
+                {
+                    // tells apart identical objects made by different skills
+                    if (!_bornDuring.TryGetValue(e.Id, out var born))
+                        _bornDuring[e.Id] = born = bosses.Where(b => b.IsValid).Select(b => b.GetComponent<Actor>()?.CurrentAction?.Skill?.Name).FirstOrDefault(n => n != null) ?? "";
+                    if (def.BornDuring.Count > 0 && !def.BornDuring.Contains(born)) continue;
+                    if (def.NotBornDuring.Contains(born)) continue;
+                }
                 present.Add(e.Id);
+                if (def.Link) { ends.Add(e); continue; }
                 if (def.Facing)
                 {
                     // lane from the object along its own facing (a charging clone)
@@ -243,6 +268,7 @@ public partial class EndgameBossMods
                 var placed = _circles.FirstOrDefault(c => c.EntityId == e.Id && c.Def == def);
                 if (placed != null)
                 {
+                    if (def.Follow) placed.Pos = placed.From = e.Pos;
                     if (!placed.Gone && !string.IsNullOrEmpty(def.GoneAnim) && Convert.ToString(SafeAnim(e)) == def.GoneAnim) placed.Gone = true;
                     continue;
                 }
@@ -251,6 +277,18 @@ public partial class EndgameBossMods
                 _circles.Add(new CircleMark { Pos = e.Pos, From = e.Pos, Start = first, Def = def, EntityId = e.Id });
                 if (_rec.IsOpen) _rec.Write("circle", new { id = e.Id, path = def.Path, dest = new { x = Math.Round(e.GridPos.X, 1), y = Math.Round(e.GridPos.Y, 1) } });
             }
+        }
+        if (def.Link)
+        {
+            // line between two objects, rebuilt every scan so it follows them
+            _circles.RemoveAll(c => c.Def == def);
+            ends.Sort((x, y) => x.Id.CompareTo(y.Id));   // the two of a pair are made together, so their ids are neighbours
+            for (var i = 0; i + 1 < ends.Count; i += 2)
+            {
+                var (a, b) = (ends[i], ends[i + 1]);
+                _circles.Add(new CircleMark { From = new Vector3N(a.Pos.X, a.Pos.Y, _playerPos.Z), Pos = new Vector3N(b.Pos.X, b.Pos.Y, _playerPos.Z), Start = now, Def = def, EntityId = a.Id });
+            }
+            return;
         }
         _circles.RemoveAll(c => c.Def == def && !present.Contains(c.EntityId));
     }
@@ -302,7 +340,20 @@ public partial class EndgameBossMods
     {
         if (_circles.Count >= 200) _circles.RemoveAt(0);
         var z = _playerPos.Z;
-        _circles.Add(new CircleMark { Pos = AimPoint(def, caster, dx, dy, z), From = new Vector3N(caster.GridPos.X * GridToWorld, caster.GridPos.Y * GridToWorld, caster.Pos.Z), Start = now, Index = idx, Def = def, CasterId = caster.Id });
+        var from = new Vector3N(caster.GridPos.X * GridToWorld, caster.GridPos.Y * GridToWorld, caster.Pos.Z);
+        var pos = AimPoint(def, caster, dx, dy, z);
+        if (def.Lanes.Count > 0)
+        {
+            // a fixed arena lane: the action only names one end, the table supplies the other; unlisted ends draw nothing
+            var anchor = GameController.EntityListWrapper.OnlyValidEntities.FirstOrDefault(a => (a.Path ?? "").Contains(def.Anchor, StringComparison.Ordinal));
+            if (anchor == null) return;
+            var end = new Vector2N(dx, dy) - anchor.GridPos;
+            var lane = def.Lanes.FirstOrDefault(l => l.Length == 4 && Vector2N.Distance(end, new Vector2N(l[0], l[1])) < 10f);
+            if (lane == null) return;
+            var start = anchor.GridPos + new Vector2N(lane[2], lane[3]);
+            from = new Vector3N(start.X * GridToWorld, start.Y * GridToWorld, z);
+        }
+        _circles.Add(new CircleMark { Pos = pos, From = from, Start = now, Index = idx, Def = def, CasterId = caster.Id });
         if (_rec.IsOpen) _rec.Write("circle", new { id = caster.Id, skill = def.Skill, idx, dest = new { x = dx, y = dy }, caster = new { x = Math.Round(caster.GridPos.X, 1), y = Math.Round(caster.GridPos.Y, 1) }, player = new { x = Math.Round(_playerGrid.X, 1), y = Math.Round(_playerGrid.Y, 1) } });
     }
 
@@ -411,8 +462,7 @@ public partial class EndgameBossMods
                 var text = def.Label ?? "";
                 if (def.ChainGapSec > 0 && string.Equals(def.Source, "current", StringComparison.OrdinalIgnoreCase)) text += $" {m.Index + 1}";
                 if (m.Locked) text += " LOCKED";
-                if (!def.Measured) text += " (est)";
-                if (c != Vector2N.Zero && !string.IsNullOrEmpty(def.Label)) dl.AddText(c + new Vector2N(-12, -8), m.Locked ? zoneCol : 0xFFFFFFFF, text);
+                if (Settings.ZoneLabels.Value && c != Vector2N.Zero && !string.IsNullOrEmpty(def.Label)) dl.AddText(c + new Vector2N(-12, -8), m.Locked ? zoneCol : 0xFFFFFFFF, text);
             }
             if (Settings.DrawOnMap.Value && _largeMap != null && _playerRender != null)
                 dl.AddCircle(WorldToMap(m.Pos), 4f, col, 12, 2f);
@@ -434,17 +484,38 @@ public partial class EndgameBossMods
         FillQuad(dl, camera, from + side, to + side, to - side, from - side, Settings.ZoneFillColor.Value.ToImgui());
     }
 
-    /// <summary>Slice of a disc or ring around centre; filled in small quads (inner = 0 gives a full circle or cone).</summary>
+    /// <summary>Slice of a disc or ring around centre; inner = 0 gives a full circle or cone.</summary>
     private void FillArc(ImDrawListPtr dl, Camera camera, Vector3N centre, float inner, float outer, float startRad, float spanRad)
     {
         if (!Settings.FillZones.Value) return;
         var col = Settings.ZoneFillColor.Value.ToImgui();
         const int steps = 32;
-        for (int i = 0; i < steps; i++)
+        if (inner > 0)
         {
-            var a0 = startRad + spanRad * i / steps; var a1 = startRad + spanRad * (i + 1) / steps;
-            var d0 = new Vector3N(MathF.Cos(a0), MathF.Sin(a0), 0); var d1 = new Vector3N(MathF.Cos(a1), MathF.Sin(a1), 0);
-            FillQuad(dl, camera, centre + d0 * inner, centre + d0 * outer, centre + d1 * outer, centre + d1 * inner, col);
+            for (int i = 0; i < steps; i++)
+            {
+                var a0 = startRad + spanRad * i / steps; var a1 = startRad + spanRad * (i + 1) / steps;
+                var d0 = new Vector3N(MathF.Cos(a0), MathF.Sin(a0), 0); var d1 = new Vector3N(MathF.Cos(a1), MathF.Sin(a1), 0);
+                FillQuad(dl, camera, centre + d0 * inner, centre + d0 * outer, centre + d1 * outer, centre + d1 * inner, col);
+            }
+            return;
+        }
+        // discs and cones are filled as one shape: separate slices show spokes where they meet
+        var full = spanRad >= MathF.Tau - 0.01f;
+        var parts = full || spanRad <= MathF.PI ? 1 : (int)MathF.Ceiling(spanRad / MathF.PI);   // each part must be convex
+        for (int part = 0; part < parts; part++)
+        {
+            var points = new List<Vector2N>();
+            if (!full) points.Add(camera.WorldToScreen(centre));
+            for (int i = 0; i <= steps; i++)
+            {
+                if (full && i == steps) break;
+                var a = startRad + spanRad * (part + (float)i / steps) / parts;
+                points.Add(camera.WorldToScreen(centre + new Vector3N(MathF.Cos(a), MathF.Sin(a), 0) * outer));
+            }
+            if (points.Contains(Vector2N.Zero)) continue;
+            foreach (var point in points) dl.PathLineTo(point);
+            dl.PathFillConvex(col);
         }
     }
 
@@ -553,6 +624,24 @@ public class GroundCircleDef
     [JsonProperty("lockAt")] public float LockAt { get; set; }
     /// <summary>"current" source: draw nothing while the caster is still walking into range (the skill is already its current action then).</summary>
     [JsonProperty("ignoreWhileMoving")] public bool IgnoreWhileMoving { get; set; }
+    /// <summary>Entity (path substring) that "lanes" are measured from.</summary>
+    [JsonProperty("anchor")] public string Anchor { get; set; }
+    /// <summary>"line" shape: fixed lanes as [endX, endY, startX, startY] offsets from "anchor"; the one whose end is the action's destination is drawn.</summary>
+    [JsonProperty("lanes")] public List<float[]> Lanes { get; set; } = new();
+    /// <summary>"entity" source: draw only while a boss is casting "skill".</summary>
+    [JsonProperty("whileCasting")] public bool WhileCasting { get; set; }
+    /// <summary>"entity" source, "line" shape: join the two matching objects instead of drawing on each.</summary>
+    [JsonProperty("link")] public bool Link { get; set; }
+    /// <summary>"entity" source: the zone moves with its object.</summary>
+    [JsonProperty("follow")] public bool Follow { get; set; }
+    /// <summary>"entity" source: only objects that first appeared while a boss was casting one of these.</summary>
+    [JsonProperty("bornDuring")] public List<string> BornDuring { get; set; } = new();
+    /// <summary>"entity" source: skip objects that first appeared while a boss was casting one of these.</summary>
+    [JsonProperty("notBornDuring")] public List<string> NotBornDuring { get; set; } = new();
+    /// <summary>With whileCasting: seconds the zone stays after the cast ends.</summary>
+    [JsonProperty("lingerSec")] public float LingerSec { get; set; }
+    /// <summary>"entity" source: skip objects that are dead (spent invisible monsters stay in the list).</summary>
+    [JsonProperty("aliveOnly")] public bool AliveOnly { get; set; }
     /// <summary>false = sizes and delay are placeholders, not measured.</summary>
     [JsonProperty("measured")] public bool Measured { get; set; }
     [JsonProperty("note")] public string Note { get; set; }

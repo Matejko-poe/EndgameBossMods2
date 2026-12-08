@@ -2642,6 +2642,80 @@
       ],
       "wikiMonsterLevel": 16,
       "source": "https://poe2db.tw/us/Rathbreaker (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "GARathbreakerSpearRain",
+          "source": "detached",
+          "shape": "line",
+          "label": "SPEAR LANE",
+          "radii": [
+            10
+          ],
+          "anchor": "HyenaBossFightController",
+          "lanes": [
+            [
+              -64,
+              -28,
+              -20,
+              98
+            ]
+          ],
+          "delay": 2.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Only one of the two seen lanes is known. Half width and delay are guesses."
+        },
+        {
+          "skill": "RathbreakerCharge",
+          "source": "current",
+          "shape": "line",
+          "label": "CHARGE",
+          "radii": [
+            12
+          ],
+          "length": 0,
+          "delay": 1.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Lane from the boss to the CurrentAction destination. Half width and delay are guesses."
+        },
+        {
+          "skill": "GARathbreakerSpearRain",
+          "source": "detached",
+          "shape": "circle",
+          "label": "SPEARS",
+          "radii": [
+            12
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Marker on the single destination shared by all spear rain actions; the lane shape is not worked out yet."
+        },
+        {
+          "skill": "EAARathbreakerLacerateSlam",
+          "source": "current",
+          "shape": "cone",
+          "angle": 60,
+          "label": "LACERATE SLAM",
+          "radii": [
+            60
+          ],
+          "facing": true,
+          "delay": 4.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Cone along the boss facing (destination is the boss itself). Length, angle and delay are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -3365,6 +3439,158 @@
       ],
       "wikiMonsterLevel": 31,
       "source": "https://poe2db.tw/us/Jamanra%2C_the_Abomination (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "PerennialKingObsidianMinigunPortal",
+          "source": "entity",
+          "path": "PerennialKingStage2/Objects/PerennialKingObsidianMinigunPortal",
+          "shape": "line",
+          "label": "MINIGUN",
+          "radii": [
+            12
+          ],
+          "length": 150,
+          "facing": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Lane from each minigun portal along its facing. Half width, length and direction unverified."
+        },
+        {
+          "skill": "MDPerennialKingObsidianStorm",
+          "source": "entity",
+          "path": "InvisibleFire/MDPerennialKingObsidianStorm",
+          "follow": true,
+          "aliveOnly": true,
+          "shape": "circle",
+          "label": "OBSIDIAN STORM",
+          "radii": [
+            12
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle that moves with each storm. Radius is a guess."
+        },
+        {
+          "skill": "GPAPerennialKingGlassSpearMultiToss",
+          "source": "detached",
+          "shape": "circle",
+          "label": "GLASS SPEAR",
+          "radii": [
+            12
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each detached action destination. Radius and delay are guesses."
+        },
+        {
+          "skill": "MDPerennialKingTornado",
+          "source": "entity",
+          "path": "InvisibleFire/MDPerennialKingTornado",
+          "follow": true,
+          "aliveOnly": true,
+          "shape": "circle",
+          "label": "TORNADO",
+          "radii": [
+            12
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle that moves with the tornado. Radius is a guess."
+        },
+        {
+          "skill": "GAPerennialKingGlassSwordSlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SWORD SLAM",
+          "radii": [
+            10
+          ],
+          "length": 85,
+          "facing": true,
+          "delay": 2.2,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing. Half width, length and delay are guesses."
+        },
+        {
+          "skill": "PerennialKingSwordFence",
+          "source": "entity",
+          "path": "PerennialKingStage2/Objects/PerennialKingObsidianSwordFencePost",
+          "link": true,
+          "shape": "line",
+          "label": "SWORD FENCE",
+          "radii": [
+            5
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Damaging line between the two fence posts. Half width is a guess."
+        },
+        {
+          "skill": "GAPerennialKingAxeCleave",
+          "source": "current", "ignoreWhileMoving": true,
+          "shape": "cone",
+          "angle": 170,
+          "label": "AXE CLEAVE",
+          "radii": [
+            55
+          ],
+          "facing": true,
+          "delay": 2.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone along the boss facing. Length, angle and delay are guesses."
+        },
+        {
+          "skill": "PerennialKingBeaconLine",
+          "source": "entity",
+          "path": "PerennialKingStage2/PerennialKingBeacon",
+          "link": true,
+          "shape": "line",
+          "label": "LIGHTNING LINE",
+          "radii": [
+            5
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Damaging line between the two pillars. Half width is a guess.",
+          "notBornDuring": [
+            "EASPerennialKingBeaconBolts",
+            "EASPerennialKingBeaconToss"
+          ]
+        },
+        {
+          "skill": "EASPerennialKingBeaconBolts",
+          "source": "entity", "lingerSec": 0.7,
+          "path": "PerennialKingStage2/PerennialKingBeacon",
+          "whileCasting": true,
+          "shape": "circle",
+          "label": "BEACON BOLT",
+          "radii": [
+            37
+          ],
+          "delay": 2.4,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each bolt beacon, following it to where it explodes. Radius from the user, fill time from one recording.",
+          "follow": true,
+          "bornDuring": [
+            "EASPerennialKingBeaconBolts",
+            "EASPerennialKingBeaconToss"
+          ]
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -9366,6 +9592,39 @@
       ],
       "wikiMonsterLevel": 65,
       "source": "https://poe2db.tw/us/Rattlecage%2C_the_Earthbreaker (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "RattlecageVolcano",
+          "source": "entity",
+          "path": "Metadata/Monsters/SaltGolem/RattlecageVolcano",
+          "shape": "circle",
+          "label": "VOLCANO",
+          "radii": [
+            20
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each volcano left by the fissures, radius from the user. Fill time is a guess."
+        },
+        {
+          "skill": "RattleCageChangeStance",
+          "source": "current",
+          "shape": "circle",
+          "label": "STANCE AOE",
+          "radii": [
+            70
+          ],
+          "onCaster": true,
+          "delay": 2.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Circle around the boss, size from the user. Delay is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [

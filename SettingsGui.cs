@@ -180,6 +180,7 @@ public partial class EndgameBossMods
             Col("Danger colour", Settings.DangerColor);
             Chk("Fill danger zones (places you don't want to be)", Settings.FillZones);
             Col("Zone fill colour (alpha = transparency)", Settings.ZoneFillColor);
+            Chk("Show text labels on danger zones", Settings.ZoneLabels);
         }
 
         if (Section("4. RECORDING - measuring fights (files in Recordings/)", new Vector4N(0.9f, 0.25f, 0.25f, 1f)))
