@@ -266,6 +266,23 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "skill": "SwollenMillerSlam",
+          "source": "current",
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.5,
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [8.0],
+          "length": 90.0,
+          "hitAt": 0.34,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "PLACEHOLDER half width, length (grid units) and delay. Seen 2026-12-07 (live read): destination {1234,1227} = player position, boss at (1179,1239)."
+        }
+      ],
       "travelPaths": [],
       "measuredRun": [
         {
@@ -479,6 +496,46 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "source": "entity",
+          "path": "InvisibleFire/MDCarrionCroneWave",
+          "shape": "line",
+          "awayFromBoss": true,
+          "label": "",
+          "radii": [5.0],
+          "length": 65,
+          "delay": 0,
+          "measured": false,
+          "note": "Frost waves (GTCarrionCroneFrostWaves): about 8 wave objects per cast, each travels straight away from the boss (recording 2026-12-07). Half width and length are placeholders."
+        },
+        {
+          "skill": "HagBossIceShard",
+          "source": "current",
+          "shape": "fan",
+          "height": 165,
+          "autoHeight": true,
+          "label": "",
+          "count": 13,
+          "angle": 156,
+          "offsets": [52.5, 40.1, 27.6, 15.6, -0.8, -18.0, -34.8, -51.7, -66.0, -80.3, -93.3, -106.4, -111.1],
+          "length": 160,
+          "radii": [2.0],
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "hitAt": 0.76,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Fan toward the cast aim point. 13 shards per volley, off-centre (3 recorded volleys 2026-12-07). Offsets measured from 2 recorded volleys (shard events). Travel 150 grid. Half width and duration are placeholders."
+        },
+        {
+          "skill": "HagBossIceShard",
+          "source": "projectile",
+          "hidden": true,
+          "delay": 0,
+          "note": "Not drawn: writes each real shard angle to the recording ('shard' events) to calibrate the fan."
+        }
+      ],
       "travelPaths": [],
       "measuredRun": [
         {
@@ -795,6 +852,123 @@
       ],
       "wikiMonsterLevel": 5,
       "source": "https://poe2db.tw/us/The_Rust_King (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "RustKingSwordRainEAA",
+          "source": "current",
+          "shape": "line",
+          "label": "SWORD RAIN",
+          "radii": [12],
+          "length": 70,
+          "hitAt": 0.62,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Frontal rectangle aimed at CurrentAction destination. radii (half width) and length are guesses."
+        },
+        {
+          "skill": "RustKingHurricaneProjectile",
+          "source": "current",
+          "shape": "fan",
+          "label": "HURRICANE",
+          "offsets": [0, 45, 90, 135, 180, 225, 270, 315],
+          "originBack": 3.8,
+          "length": 80,
+          "radii": [2],
+          "height": 100,
+          "hitAt": 0.85,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "8 shards 45 deg apart, one along the aim, spreading from ~3.8 grid behind the boss centre (one paused frame). length and radii are guesses."
+        },
+        {
+          "skill": "RustKingClawCascadeEDSNear",
+          "source": "detached",
+          "shape": "circle",
+          "label": "CLAW",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "Guessed name: only Medium and Far were seen in the paused frame."
+        },
+        {
+          "skill": "RustKingClawCascadeEDSMedium",
+          "source": "detached",
+          "shape": "circle",
+          "label": "CLAW",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "One detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingClawCascadeEDSFar",
+          "source": "detached",
+          "shape": "circle",
+          "label": "CLAW",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "One detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingMeleeCombo",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO",
+          "radii": [30],
+          "angle": 100,
+          "hitAt": 0.39,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Frontal melee aimed at CurrentAction destination. radii (reach), angle and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSNear",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSMedium",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSFar",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        },
+        {
+          "skill": "RustKingComboEDSExtended",
+          "source": "detached",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 2,
+          "measured": false,
+          "note": "Combo finisher: one detached action per impact point. radius and delay are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -906,6 +1080,47 @@
       ],
       "wikiMonsterLevel": 15,
       "source": "https://poe2db.tw/us/The_Rotten_Druid (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "MMSFungusBehemothProjectile",
+          "source": "projectile",
+          "shape": "circle",
+          "label": "",
+          "radii": [7],
+          "delay": 1.5,
+          "measured": false,
+          "note": "Barrage mortars: circle at each projectile's landing point while it is in flight. radius is a guess."
+        },
+        {
+          "skill": "GPSFungusBehemothTreeTrunk",
+          "source": "current",
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.5,
+          "measured": false,
+          "shape": "line",
+          "label": "BOULDER",
+          "radii": [8],
+          "length": 0,
+          "note": "Throw path, ends at the aim point (length 0). radii (half width) and lockAt are guesses."
+        },
+        {
+          "skill": "GPSFungusBehemothTreeTrunk",
+          "source": "current",
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.5,
+          "measured": false,
+          "shape": "circle",
+          "label": "",
+          "radii": [12],
+          "note": "Landing spot at the CurrentAction destination. radius and lockAt are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -1002,6 +1217,92 @@
         "BitterGuyBoss"
       ],
       "wikiMonsterLevel": 7,
+      "dangerVisuals": ["BitterGuy_Boss/ice_skill"],
+      "groundCircles": [
+        {
+          "skill": "BitterGuySlamIntro",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM FRONT",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 0,
+          "hitAt": 0.71,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuySlamIntro",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM BACK",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 180,
+          "hitAt": 0.71,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuySlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM FRONT",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 0,
+          "hitAt": 0.6,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuySlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM BACK",
+          "radii": [
+            14
+          ],
+          "length": 50,
+          "facing": true,
+          "facingOffset": 180,
+          "hitAt": 0.6,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Double slam, front then back, along the boss facing (CurrentAction destination is the boss itself). radii, length and delay are guesses."
+        },
+        {
+          "skill": "BitterGuyBrutusSlam",
+          "source": "current",
+          "shape": "cone",
+          "label": "LONG SLAM",
+          "radii": [
+            100
+          ],
+          "angle": 20,
+          "hitAt": 0.44,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Narrow cone aimed at CurrentAction destination (matches the boss facing). Length from the user's estimate, angle and delay are guesses."
+        }
+      ],
       "source": "https://poe2db.tw/us/Lachlann_of_Endless_Lament (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
       "phases": [],
       "stages": [],
@@ -1194,6 +1495,31 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "skill": "GSWifeMonsterDelayedBlast",
+          "source": "detached",
+          "shape": "circle",
+          "label": "BLAST",
+          "radii": [27],
+          "delay": 1.35,
+          "chainGapSec": 4.0,
+          "measured": false,
+          "latestOnly": false,
+          "note": "One GS detached action per blast at its real position. radii and delay are not measured."
+        },
+        {
+          "skill": "GSWifeMonsterDelayedBlastLarge",
+          "source": "detached",
+          "shape": "circle",
+          "label": "BIG BLAST",
+          "radii": [36],
+          "delay": 1.5,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Last, large blast of the chain. radius and delay are not measured."
+        }
+      ],
       "measuredRun": []
     },
     {
@@ -1432,6 +1758,79 @@
         "VoodooKing/VoodooKingBoss"
       ],
       "wikiMonsterLevel": 11,
+      "groundCircles": [
+        {
+          "skill": "GPSVoodooKingBugBomb",
+          "source": "current",
+          "label": "",
+          "hitAt": 0.49,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "shape": "circle",
+          "radii": [
+            15
+          ],
+          "note": "Where the bomb goes: CurrentAction destination. Radius is a guess."
+        },
+        {
+          "skill": "GPSVoodooKingBugBomb",
+          "source": "projectile",
+          "shape": "line",
+          "label": "",
+          "radii": [
+            8
+          ],
+          "delay": 0,
+          "measured": false,
+          "note": "Flight path from the projectile's own TravelStart to TravelTarget. Half width is a guess.",
+          "length": 0
+        },
+        {
+          "skill": "GPSVoodooKingBugBomb",
+          "source": "projectile",
+          "shape": "circle",
+          "label": "BUG BOMB",
+          "radii": [
+            15
+          ],
+          "delay": 0,
+          "measured": false,
+          "note": "Landing point while the object flies, if it carries a travel target (not verified)."
+        },
+        {
+          "skill": "GAVoodooKingVineSlam",
+          "source": "current",
+          "shape": "cone",
+          "angle": 360,
+          "label": "VINE SLAM",
+          "radii": [
+            30
+          ],
+          "delay": 1.5,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Hits around the boss: a 360 degree cone is a circle centred on the caster (the destination is the target, not the centre). Radius and delay are guesses."
+        },
+        {
+          "skill": "GTVoodooKingVineCascade",
+          "source": "current",
+          "shape": "cone",
+          "angle": 20,
+          "label": "VINE CASCADE",
+          "radii": [
+            55
+          ],
+          "hitAt": 0.61,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Frontal narrow cone aimed at CurrentAction destination. Length from the user's estimate, angle and delay are guesses."
+        }
+      ],
       "source": "https://poe2db.tw/us/The_King_in_the_Mists (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
       "phases": [],
       "stages": [],
@@ -1571,6 +1970,123 @@
         "GuillotineExecutioner/GuillotineExecutioner"
       ],
       "wikiMonsterLevel": 13,
+      "dangerVisuals": [],
+      "groundCircles": [
+        {
+          "skill": "GAExecutionerMegaSlam",
+          "source": "current",
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "lockAt": 0.44,
+          "shape": "circle",
+          "label": "MEGA SLAM",
+          "radii": [
+            40
+          ],
+          "length": 90.0,
+          "maxRange": 30,
+          "holdWhileCasting": true,
+          "hitAt": 0.23,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on the hit spot, kept within maxRange of the boss along the aim. radius and range from the user; delay is a guess; lockAt measured."
+        },
+        {
+          "skill": "GuillotineDrop",
+          "source": "entity",
+          "path": "Metadata/Effects/ServerResumingEffect",
+          "shape": "circle",
+          "label": "DROP",
+          "radii": [
+            30
+          ],
+          "delay": 0,
+          "measured": true,
+          "note": "Ground marker of the guillotine drop (guillotine_drop_marker.ao), drawn while it exists. Radius set by the user."
+        },
+        {
+          "skill": "MAASExecutionerBossTriggerSlam",
+          "source": "current",
+          "shape": "line",
+          "label": "TRIGGER SLAM",
+          "radii": [
+            8
+          ],
+          "length": 90,
+          "hitAt": 0.37,
+          "lockAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line slam like the Bloated Miller's (per user). Sizes, delay and lockAt copied from it, not measured."
+        },
+        {
+          "skill": "CrossbowMark",
+          "source": "entity",
+          "path": "Metadata/Effects/ServerEffect",
+          "visual": "xbow_marker",
+          "shape": "circle",
+          "label": "ARROW",
+          "radii": [
+            16
+          ],
+          "delay": 0,
+          "measured": true,
+          "note": "Ground mark of the fire arrows. Radius set by the user."
+        },
+        {
+          "skill": "EAAExecutionerLeapSlam",
+          "source": "current",
+          "shape": "circle",
+          "label": "LEAP",
+          "radii": [
+            25
+          ],
+          "maxRange": 57,
+          "hitAt": 0.98,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Landing spot. Leap distance (about 57) and timing (about 2.8 s) from recordings; radius is a guess."
+        },
+        {
+          "skill": "GAExecutionerReverseSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "angle": 30,
+          "label": "REVERSE SLAM",
+          "radii": [
+            120
+          ],
+          "hitAt": 0.57,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone after landing, aimed at CurrentAction destination (toward the player, per user). Length, angle and delay are guesses."
+        },
+        {
+          "skill": "EAAExecutionerLeapSlam",
+          "source": "current",
+          "shape": "cone",
+          "atAim": true,
+          "angle": 30,
+          "label": "",
+          "radii": [
+            120
+          ],
+          "maxRange": 57,
+          "hitAt": 0.98,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Forward cone from the landing spot, same size as the reverse slam."
+        }
+      ],
       "source": "https://poe2db.tw/us/The_Executioner (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
       "phases": [],
       "stages": [],
@@ -1930,6 +2446,189 @@
       "introUberSec": null,
       "soakPaths": [],
       "dangerPaths": [],
+      "groundCircles": [
+        {
+          "source": "entity",
+          "path": "Baron/Objects/BaronCorruptWolfFormIcicle",
+          "shape": "circle",
+          "label": "ICE",
+          "radii": [
+            8.0
+          ],
+          "goneAnim": "2", "waveSec": 3.1,
+          "delay": 3.2,
+          "hideAfter": 3.5,
+          "measured": false,
+          "note": "A wave explodes about 3.2 s after its first icicle appears; the animation switching to 2 is the explosion. Radius is an estimate."
+        },
+        {
+          "skill": "GSBaronCorruptWolfMoonbeamRed",
+          "source": "detached",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "circle",
+          "label": "BLOOD BEAM",
+          "radii": [
+            10.0
+          ],
+          "delay": 0.95,
+          "hideAfter": 0.95,
+          "measured": false,
+          "note": "Blood version of the moonbeams (cast EASBaronCorruptWolfMoonbeamsRed), same behaviour per player. PLACEHOLDER radius and delay. Seen 2026-12-07: 9 DetachedActions entries."
+        },
+        {
+          "source": "entity",
+          "path": "Metadata/Effects/SleepableServerEffect",
+          "visual": "BaronPhase3FogClone",
+          "shape": "line",
+          "facing": true,
+          "label": "DASH",
+          "radii": [
+            8
+          ],
+          "length": 120,
+          "repeatSec": 4.0,
+          "delay": 0,
+          "measured": false,
+          "note": "Fog dash: lane from the charging clone effect along its facing. Half width and length are guesses."
+        },
+        {
+          "skill": "GSBaronCorruptWolfMoonbeam",
+          "source": "detached",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "circle",
+          "label": "BEAM",
+          "radii": [
+            10.0
+          ],
+          "delay": 0.95,
+          "hideAfter": 0.95,
+          "measured": false,
+          "note": "PLACEHOLDER radius (grid units) and delay. Seen 2026-12-07 (live read): wolf form casts EASBaronCorruptWolfMoonbeams; 9 DetachedActions entries GSBaronCorruptWolfMoonbeam, one point per beam, no entities."
+        },
+        {
+          "skill": "GABaronHumanEpicThrust",
+          "source": "current",
+          "shape": "line",
+          "label": "EPIC THRUST",
+          "radii": [
+            8
+          ],
+          "length": 115,
+          "facing": true,
+          "hitAt": 0.54,
+          "lockAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing: the destination is fixed at cast start while he keeps turning until about 0.4. Half width, length and delay are guesses."
+        },
+        {
+          "skill": "MASBaronBossBackwardsChargeCleave",
+          "source": "current",
+          "shape": "circle",
+          "onCaster": true,
+          "label": "CIRCLE SLASH",
+          "radii": [
+            68
+          ],
+          "hitAt": 0.65,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle slash after the impale dash (its own skill); follows the boss. Radius from the user's estimate, delay is a guess."
+        },
+        {
+          "skill": "EAABaronHumanLacerateSlam",
+          "source": "current",
+          "shape": "cone",
+          "angle": 40,
+          "label": "LACERATE",
+          "radii": [
+            95
+          ],
+          "hitAt": 0.3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Cone toward CurrentAction destination. Angle (40) and length (95) measured from the BaronHumanFormIceWall objects of one recorded cast; delay is a guess."
+        },
+        {
+          "skill": "TCBaronBossHumanImpale",
+          "source": "current",
+          "shape": "line",
+          "label": "IMPALE",
+          "radii": [
+            8
+          ],
+          "length": 0,
+          "oncePerCast": true,
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Dash lane from the start to CurrentAction destination (the dash end). One zone for all animation stages. Half width and delay are guesses."
+        },
+        {
+          "skill": "EAABaronWolfBloodTeleSlam",
+          "source": "current",
+          "shape": "circle",
+          "onCaster": true,
+          "label": "TELE SLAM",
+          "radii": [
+            38
+          ],
+          "hitAt": 0.72,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "oncePerCast": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle around the boss, following him: he teleports mid-cast (about 1.7 s in) and slams where he reappears. Radius and delay are guesses."
+        },
+        {
+          "skill": "EAABaronCorruptWolfBloodTeleSlam",
+          "source": "current",
+          "shape": "circle",
+          "onCaster": true,
+          "label": "TELE SLAM",
+          "radii": [
+            38
+          ],
+          "hitAt": 0.68,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "oncePerCast": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Wolf-form version of the tele slam; same radius and delay, not measured.",
+          "caster": "Baron/BaronBossCorruptedWolfForm"
+        },
+        {
+          "skill": "GSBaronBossColdBreathChannel",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "Baron/BaronBossCorruptedWolfForm",
+          "shape": "cone", "angle": 45,
+          "label": "COLD BREATH",
+          "radii": [
+            90
+          ],
+          "length": 90,
+          "hitAt": 0.33,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "oncePerCast": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Frontal cone toward CurrentAction destination, size set by the user. Delay is a guess."
+        }
+      ],
       "measuredRun": []
     },
     {
@@ -1947,6 +2646,81 @@
       ],
       "wikiMonsterLevel": 16,
       "source": "https://poe2db.tw/us/Rathbreaker (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "GARathbreakerSpearRain",
+          "source": "detached",
+          "shape": "line",
+          "label": "SPEAR LANE",
+          "radii": [
+            10
+          ],
+          "anchor": "HyenaBossFightController",
+          "lanes": [
+            [
+              -64,
+              -28,
+              -20,
+              98
+            ]
+          ],
+          "delay": 2.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Only one of the two seen lanes is known. Half width and delay are guesses."
+        },
+        {
+          "skill": "RathbreakerCharge",
+          "source": "current",
+          "shape": "line",
+          "label": "CHARGE",
+          "radii": [
+            12
+          ],
+          "length": 0,
+          "delay": 1.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Lane from the boss to the CurrentAction destination. Half width and delay are guesses."
+        },
+        {
+          "skill": "GARathbreakerSpearRain",
+          "source": "detached",
+          "shape": "circle",
+          "label": "SPEARS",
+          "radii": [
+            12
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "measured": false,
+          "note": "Marker on the single destination shared by all spear rain actions; the lane shape is not worked out yet."
+        },
+        {
+          "skill": "EAARathbreakerLacerateSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "angle": 60,
+          "label": "LACERATE SLAM",
+          "radii": [
+            60
+          ],
+          "facing": true,
+          "hitAt": 0.58,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Cone along the boss facing (destination is the boss itself). Length, angle and delay are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -2670,6 +3444,158 @@
       ],
       "wikiMonsterLevel": 31,
       "source": "https://poe2db.tw/us/Jamanra%2C_the_Abomination (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "PerennialKingObsidianMinigunPortal",
+          "source": "entity",
+          "path": "PerennialKingStage2/Objects/PerennialKingObsidianMinigunPortal",
+          "shape": "line",
+          "label": "MINIGUN",
+          "radii": [
+            12
+          ],
+          "length": 150,
+          "facing": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Lane from each minigun portal along its facing. Half width, length and direction unverified."
+        },
+        {
+          "skill": "MDPerennialKingObsidianStorm",
+          "source": "entity",
+          "path": "InvisibleFire/MDPerennialKingObsidianStorm",
+          "follow": true,
+          "aliveOnly": true,
+          "shape": "circle",
+          "label": "OBSIDIAN STORM",
+          "radii": [
+            12
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle that moves with each storm. Radius is a guess."
+        },
+        {
+          "skill": "GPAPerennialKingGlassSpearMultiToss",
+          "source": "detached",
+          "shape": "circle",
+          "label": "GLASS SPEAR",
+          "radii": [
+            12
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each detached action destination. Radius and delay are guesses."
+        },
+        {
+          "skill": "MDPerennialKingTornado",
+          "source": "entity",
+          "path": "InvisibleFire/MDPerennialKingTornado",
+          "follow": true,
+          "aliveOnly": true,
+          "shape": "circle",
+          "label": "TORNADO",
+          "radii": [
+            12
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle that moves with the tornado. Radius is a guess."
+        },
+        {
+          "skill": "GAPerennialKingGlassSwordSlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SWORD SLAM",
+          "radii": [
+            10
+          ],
+          "length": 85,
+          "facing": true,
+          "hitAt": 0.69,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing. Half width, length and delay are guesses."
+        },
+        {
+          "skill": "PerennialKingSwordFence",
+          "source": "entity",
+          "path": "PerennialKingStage2/Objects/PerennialKingObsidianSwordFencePost",
+          "link": true,
+          "shape": "line",
+          "label": "SWORD FENCE",
+          "radii": [
+            5
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Damaging line between the two fence posts. Half width is a guess."
+        },
+        {
+          "skill": "GAPerennialKingAxeCleave",
+          "source": "current", "ignoreWhileMoving": true,
+          "shape": "cone",
+          "angle": 170,
+          "label": "AXE CLEAVE",
+          "radii": [
+            55
+          ],
+          "facing": true,
+          "hitAt": 0.72,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone along the boss facing. Length, angle and delay are guesses."
+        },
+        {
+          "skill": "PerennialKingBeaconLine",
+          "source": "entity",
+          "path": "PerennialKingStage2/PerennialKingBeacon",
+          "link": true,
+          "shape": "line",
+          "label": "LIGHTNING LINE",
+          "radii": [
+            5
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Damaging line between the two pillars. Half width is a guess.",
+          "notBornDuring": [
+            "EASPerennialKingBeaconBolts",
+            "EASPerennialKingBeaconToss"
+          ]
+        },
+        {
+          "skill": "EASPerennialKingBeaconBolts",
+          "source": "entity", "lingerSec": 0.7,
+          "path": "PerennialKingStage2/PerennialKingBeacon",
+          "whileCasting": true,
+          "shape": "circle",
+          "label": "BEACON BOLT",
+          "radii": [
+            37
+          ],
+          "delay": 2.4,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each bolt beacon, following it to where it explodes. Radius from the user, fill time from one recording.",
+          "follow": true,
+          "bornDuring": [
+            "EASPerennialKingBeaconBolts",
+            "EASPerennialKingBeaconToss"
+          ]
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -3545,6 +4471,40 @@
       ],
       "wikiMonsterLevel": 33,
       "source": "https://poe2db.tw/us/Rootdredge (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "BogCorpseDefensiveSummon",
+          "source": "entity", "hasBuff": "hidden_monster",
+          "path": "BogBodies/BogCorpseDefensiveSummon",
+          "follow": true,
+          "aliveOnly": true,
+          "shape": "circle",
+          "label": "BOG CORPSE",
+          "radii": [
+            6
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each summoned corpse, radius from the user."
+        },
+        {
+          "skill": "BogCorpseOffensiveSummon",
+          "source": "entity", "hasBuff": "hidden_monster",
+          "path": "BogBodies/BogCorpseOffensiveSummon",
+          "follow": true,
+          "aliveOnly": true,
+          "shape": "circle",
+          "label": "BOG CORPSE",
+          "radii": [
+            6
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each summoned corpse. Radius is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -3670,6 +4630,80 @@
       ],
       "wikiMonsterLevel": 34,
       "source": "https://poe2db.tw/us/Mighty_Silverfist (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "EAAQuadrillaBossSpin",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            12.5
+          ],
+          "length": 80,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.43,
+          "hitAt": 0.63,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Slam at the end of the spin, along the boss facing. Timed by animation progress; size copied from the other slams."
+        },
+        {
+          "skill": "EAAQuadrillaBossCleaveRight",
+          "source": "current", "facingOffset": -43, "follow": true,
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            12.5
+          ],
+          "length": 80,
+          "facing": true,
+          "showFrom": 0.3, "hitAt": 0.58,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing, same size as the main slam."
+        },
+        {
+          "skill": "EAAQuadrillaBossCleaveLeft",
+          "source": "current", "facingOffset": 30, "follow": true, "showFrom": 0.3, "hitAt": 0.58,
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            12.5
+          ],
+          "length": 80,
+          "facing": true,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing, same size as the main slam. Not seen yet."
+        },
+        {
+          "skill": "EAAQuadrillaBossSlam",
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            12.5
+          ],
+          "length": 80,
+          "facing": true,
+          "hitAt": 0.28,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Line along the boss facing. Half width, length and delay are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -4143,6 +5177,219 @@
       ],
       "wikiMonsterLevel": 37,
       "source": "https://poe2db.tw/us/Blackjaw%2C_the_Remnant (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "EASBlackJawFireBreathLacerate",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "LACERATE CONE 1",
+          "radii": [
+            40
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.35,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Opening cone. Size copied from the fire breath, timing estimated.",
+          "showFrom": 0.0,
+          "hideAt": 0.4,
+          "angle": 90
+        },
+        {
+          "skill": "EASBlackJawFireBreathLacerate",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "length": 55,
+          "label": "SLASHES",
+          "radii": [
+            7.5
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.55,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Middle part of the combo: 3-4 slashes. Size from the user, timing from recorded hits.",
+          "showFrom": 0.4,
+          "hideAt": 0.75
+        },
+        {
+          "skill": "EASBlackJawFireBreathLacerate",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "LACERATE CONE 2",
+          "radii": [
+            40
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.9,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Closing cone. Size copied from the fire breath, timing estimated.",
+          "showFrom": 0.75,
+          "angle": 90
+        },
+        {
+          "skill": "EASBlackJawFireBreathSpin",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "angle": 120,
+          "label": "CLEAVE",
+          "radii": [
+            40
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Cone along the boss facing. Shape, size and timing are guesses."
+        },
+        {
+          "skill": "DTTBlackJawLeap",
+          "source": "current",
+          "shape": "cone",
+          "angle": 150,
+          "label": "CLEAVE",
+          "radii": [
+            40
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.2,
+          "hideAt": 0.25,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Cleave that opens the leap. Length, angle and timing are guesses."
+        },
+        {
+          "skill": "DTTBlackJawLeap",
+          "source": "current",
+          "shape": "circle",
+          "label": "LEAP",
+          "radii": [
+            30
+          ],
+          "hitAt": 0.6,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Circle on the landing spot (CurrentAction destination). Radius and timing are guesses."
+        },
+        {
+          "skill": "EAABlackJawTripleSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "TRIPLE SLAM",
+          "radii": [
+            26
+          ],
+          "facing": true,
+          "length": 30,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Circle in front of the boss, turning with each of the three hits. Distance and radius are guesses; per-hit timing not set yet."
+        },
+        {
+          "skill": "GABlackJawSlam",
+          "source": "current",
+          "shape": "circle",
+          "label": "SLAM",
+          "radii": [
+            26
+          ],
+          "hitAt": 0.3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Circle on the CurrentAction destination. Radius and timing are guesses."
+        },
+        {
+          "skill": "GABlackJawSlamFire",
+          "source": "current",
+          "shape": "circle",
+          "label": "SLAM",
+          "radii": [
+            26
+          ],
+          "hitAt": 0.3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "ignoreWhileMoving": true,
+          "measured": false,
+          "note": "Circle on the CurrentAction destination. Radius and timing are guesses."
+        },
+        {
+          "skill": "EASBlackJawFireBreathR",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "angle": 90,
+          "label": "FIRE BREATH",
+          "radii": [
+            60
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone along the boss facing. Length, angle and timing are guesses; skill not seen yet."
+        },
+        {
+          "skill": "EASBlackJawFireBreathL",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "angle": 90,
+          "label": "FIRE BREATH",
+          "radii": [
+            60
+          ],
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Same cone as the R breath."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -4282,6 +5529,100 @@
       ],
       "wikiMonsterLevel": 38,
       "source": "https://poe2db.tw/us/Zicoatl%2C_Warden_of_the_Core (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "GSVaalStatueBossTriangleSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            45
+          ],
+          "length": 80,
+          "startAt": 25,
+          "facing": true,
+          "facingOffset": 60,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Three squares, 120 degrees apart from the boss facing. Size, angles and timing are guesses."
+        },
+        {
+          "skill": "GSVaalStatueBossTriangleSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            45
+          ],
+          "length": 80,
+          "startAt": 25,
+          "facing": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Three squares, 120 degrees apart from the boss facing. Size, angles and timing are guesses.",
+          "facingOffset": 180
+        },
+        {
+          "skill": "GSVaalStatueBossTriangleSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SLAM",
+          "radii": [
+            45
+          ],
+          "length": 80,
+          "startAt": 25,
+          "facing": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Three squares, 120 degrees apart from the boss facing. Size, angles and timing are guesses.",
+          "facingOffset": 300
+        },
+        {
+          "skill": "MDVaalBossStatueLaserTarget",
+          "source": "entity",
+          "path": "InvisibleFire/MDVaalBossStatueLaserTarget",
+          "fromBoss": true,
+          "aliveOnly": true,
+          "shape": "line",
+          "label": "LASER",
+          "radii": [
+            5
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Beam from the boss to each moving laser target. Half width is a guess (targets are about 10 apart)."
+        },
+        {
+          "skill": "MDVaalBossStatueBallLightning",
+          "source": "entity",
+          "path": "InvisibleFire/MDVaalBossStatueBallLightning",
+          "link": true,
+          "aliveOnly": true,
+          "shape": "line",
+          "label": "LIGHTNING LINE",
+          "radii": [
+            5
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Damaging line between each pair of ball lightnings. Half width is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -4504,6 +5845,93 @@
       ],
       "wikiMonsterLevel": 41,
       "source": "https://poe2db.tw/us/The_Queen_of_Filth (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "QueenOfFilthBossMushroomLine",
+          "source": "entity",
+          "path": "QueenOfFilth/Objects/QueenOfFilthBossMushroomLine",
+          "shape": "circle",
+          "label": "MUSHROOM",
+          "radii": [
+            3
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Drawn while the object exists."
+        },
+        {
+          "skill": "GAQueenOfFilthOverheadSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "SLAM",
+          "radii": [
+            25
+          ],
+          "facing": true,
+          "length": 25,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Shape, size and timing are guesses."
+        },
+        {
+          "skill": "EASQueenOfFilthDoubleSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "DOUBLE SLAM",
+          "radii": [
+            12
+          ],
+          "length": 60,
+          "facing": true,
+          "hitAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Shape, size and timing are guesses."
+        },
+        {
+          "skill": "EASQueenOfFilthRollSlam",
+          "source": "current",
+          "shape": "circle",
+          "label": "ROLL SLAM",
+          "radii": [
+            25
+          ],
+          "pastAim": 20,
+          "hitAt": 0.6,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Shape, size and timing are guesses."
+        },
+        {
+          "skill": "MAASQueenOfFilthCombo",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO",
+          "radii": [
+            40
+          ],
+          "angle": 120,
+          "facing": true,
+          "length": 40,
+          "hitAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Shape, size and timing are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -4740,6 +6168,176 @@
       ],
       "wikiMonsterLevel": 43,
       "source": "https://poe2db.tw/us/Viper_Napuatzi (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "fire_rain_marker",
+          "source": "entity",
+          "path": "Effects/SleepableServerEffect",
+          "visual": "ViperNapuatzi/ao/fire_chaos_rain/fire_rain_marker",
+          "shape": "circle",
+          "label": "RAIN",
+          "radii": [
+            11
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Fire rain markers."
+        },
+        {
+          "skill": "chaos_rain_marker",
+          "source": "entity",
+          "path": "Effects/SleepableServerEffect",
+          "visual": "ViperNapuatzi/ao/fire_chaos_rain/chaos_rain_marker",
+          "shape": "circle",
+          "label": "CHAOS RAIN",
+          "radii": [
+            23
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Chaos rain markers."
+        },
+        {
+          "skill": "MPSViperNapuatziProjectileBarrage",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "BARRAGE",
+          "radii": [
+            8
+          ],
+          "length": 120,
+          "facing": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Stream along her facing, which turns after the player. Size is a guess."
+        },
+        {
+          "skill": "MAASViperNapuatziCombo2",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO",
+          "radii": [
+            30
+          ],
+          "angle": 90,
+          "length": 30,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.47,
+          "hideAt": 0.72,
+          "note": "Opening swings of combo 2; timing from recorded hits.",
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false
+        },
+        {
+          "skill": "MAASViperNapuatziCombo2",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "FINAL HIT",
+          "radii": [
+            30
+          ],
+          "angle": 90,
+          "length": 30,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.73,
+          "hitAt": 0.9,
+          "note": "Last and biggest hit of combo 2, after she turns.",
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false
+        },
+        {
+          "skill": "MAASViperNapuatziCombo",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "SMASH",
+          "radii": [
+            18
+          ],
+          "length": 20,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.35,
+          "hitAt": 0.66,
+          "hideAt": 0.75,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Final smash of the combo, a circle ahead of her. Size and distance are guesses; timing from recorded hits."
+        },
+        {
+          "skill": "MAASViperNapuatziCombo",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO",
+          "radii": [
+            30
+          ],
+          "angle": 90,
+          "length": 30,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.2,
+          "hideAt": 0.35,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone along her facing. Size and timing are guesses."
+        },
+        {
+          "skill": "ViperNapuatziLightningSpear",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "LIGHTNING SPEAR",
+          "radii": [
+            7.5
+          ],
+          "length": 100,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Line toward the aimed spot. Timing is a guess."
+        },
+        {
+          "skill": "MAASViperNapuatziSerpentStrike",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SERPENT STRIKE",
+          "radii": [
+            15
+          ],
+          "length": 125,
+          "facing": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Line along the boss facing. Timing is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -4889,10 +6487,366 @@
       "uberAreaLevel": null,
       "manualOnly": true,
       "bossPathHints": [
-        "Doryani/DoryaniInThePast/DoryaniPast"
+        "Doryani/DoryaniInThePast/DoryaniPast",
+        "DoryaniMechSuit/DoryaniMech"
       ],
       "wikiMonsterLevel": 45,
       "source": "https://poe2db.tw/us/Doryani%2C_Royal_Thaumaturge (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "EDSDoryaniHumanBossFlameblastSelf",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "SELF BLAST",
+          "radii": [
+            25
+          ],
+          "onCaster": true,
+          "follow": true,
+          "delay": 3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Small explosion around Doryani. Timed in seconds like Flameblast, whose animation barely advances. Radius and delay are guesses."
+        },
+        {
+          "skill": "EASDoryaniCrabLightningCage",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "ring",
+          "label": "STAY INSIDE",
+          "radii": [
+            160
+          ],
+          "innerRadius": 50,
+          "onCaster": true,
+          "follow": true,
+          "groundHeight": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Lightning cage: only the inner circle around the mech is safe, so everything outside it is filled. Safe radius is a guess.",
+          "lingerSec": 19.4
+        },
+        {
+          "skill": "GSDoryaniCrabDiscoLazer",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "cone",
+          "label": "ROTATING LASER",
+          "radii": [
+            120
+          ],
+          "angle": 90,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Rotating wide attack: starts toward the aimed spot, holds until 33% of the animation, turns one full circle clockwise and ends at 85.5%.",
+          "spin": 686,
+          "spinFrom": 0.33,
+          "hideAt": 0.855
+        },
+        {
+          "skill": "fire_skybeam",
+          "source": "entity",
+          "path": "ground_effects/VisibleServerGroundEffect",
+          "visual": "Doryani/fire_skybeam",
+          "shape": "circle",
+          "label": "SKYBEAM",
+          "radii": [
+            20
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Doryani fire skybeam ground effect."
+        },
+        {
+          "skill": "GSDoryaniCrabFlamethrowerCorrupt",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "CORRUPT FLAMETHROWER",
+          "radii": [
+            120
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Sweeping beam. The game data does not follow the beam, so this covers an arc centred on the aim point. Angle and length are guesses.",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "angle": 120,
+          "hideAt": 0.8
+        },
+        {
+          "skill": "EASDoryaniCrabExplode",
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "circle",
+          "label": "EXPLOSION",
+          "radii": [
+            60
+          ],
+          "onCaster": true,
+          "follow": true,
+          "groundHeight": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "The mech chases the player and then explodes at 84% of the animation. Radius is a guess.",
+          "hitAt": 0.843
+        },
+        {
+          "skill": "EDADoryaniCrabClawSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "line",
+          "label": "CLAW SLAM",
+          "radii": [
+            15
+          ],
+          "groundHeight": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Claw slam: rectangle in front of the mech. Size and timing are guesses.",
+          "facing": true,
+          "length": 75
+        },
+        {
+          "skill": "GSDoryaniCrabBrazierSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "circle",
+          "label": "BRAZIER SLAM",
+          "radii": [
+            60
+          ],
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Big slam toward the aimed spot, about 20 from the mech (estimated from screenshots).",
+          "groundHeight": true,
+          "maxRange": 20,
+          "zOffset": 75
+        },
+        {
+          "skill": "GSDoryaniCrabFlamethrower",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "FLAMETHROWER SWEEP",
+          "radii": [
+            120
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Sweeping beam. The game data does not follow the beam, so this covers an arc centred on the aim point. Angle and length are guesses.",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "angle": 120,
+          "hideAt": 0.8
+        },
+        {
+          "skill": "GSDoryaniCrabFrostLaser",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "FROST LASER SWEEP",
+          "radii": [
+            120
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Sweeping beam. The game data does not follow the beam, so this covers an arc centred on the aim point. Angle and length are guesses.",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "angle": 120
+        },
+        {
+          "skill": "EAADoryaniCrabComboSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "circle",
+          "label": "COMBO SLAM",
+          "radii": [
+            45
+          ], "maxRange": 25,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Mech combo slam on the aimed spot. Radius and timing are guesses."
+        },
+        {
+          "skill": "MeleeAtAnimationSpeedUnique",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "caster": "DoryaniMechSuit/DoryaniMech",
+          "shape": "circle",
+          "label": "SLAM",
+          "radii": [
+            20
+          ],
+          "maxRange": 35,
+          "hitAt": 0.41,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "The mech's smaller slam: circle toward the aimed spot, at most 35 away. Sizes and timing are guesses."
+        },
+        {
+          "skill": "GADoryaniCrabBodySlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "BODY SLAM",
+          "radii": [
+            45
+          ],
+          "hitAt": 0.53,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle on the aimed spot. Radius and timing are guesses."
+        },
+        {
+          "skill": "GSDoryaniHumanBossLightningClap",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "CLAP",
+          "radii": [
+            50
+          ],
+          "onCaster": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle around Doryani. Timing is a guess."
+        },
+        {
+          "skill": "EASDoryaniHumanBossMultiLightningZap",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "ZAP",
+          "radii": [
+            10
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "One circle on the spot the multi zap is aimed at. Radius is a guess."
+        },
+        {
+          "skill": "DoryaniHumanBossSolarOrb",
+          "source": "entity",
+          "path": "objects/DoryaniHumanBossSolarOrb",
+          "follow": true,
+          "playerHeight": true,
+          "shape": "circle",
+          "label": "SOLAR ORB",
+          "radii": [
+            15
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each solar orb. Radius is a guess."
+        },
+        {
+          "skill": "GSDoryaniHumanBossBeamBlast",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "BEAM BLAST",
+          "radii": [
+            40
+          ],
+          "angle": 135,
+          "length": 30,
+          "facing": true,
+          "atAim": true,
+          "follow": true,
+          "delay": 2.7,
+          "oncePerCast": true,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone ahead of Doryani. Fills by time: the animation loops and starts anywhere."
+        },
+        {
+          "skill": "ArenaCrystal",
+          "source": "entity",
+          "path": "3_17/Objects/ArenaCrystal",
+          "hasState": "light",
+          "playerHeight": true,
+          "follow": true,
+          "shape": "circle",
+          "label": "CRYSTAL",
+          "radii": [
+            4
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Arena crystals that are lit, i.e. armed on a trap spot."
+        },
+        {
+          "skill": "EDSDoryaniHumanBossFlameblast",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "FLAMEBLAST",
+          "radii": [
+            36
+          ],
+          "delay": 3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Charged blast. Fills by time: its animation barely advances while charging."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -8671,6 +10625,40 @@
       ],
       "wikiMonsterLevel": 65,
       "source": "https://poe2db.tw/us/Rattlecage%2C_the_Earthbreaker (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "RattlecageVolcano",
+          "source": "entity",
+          "path": "Metadata/Monsters/SaltGolem/RattlecageVolcano",
+          "shape": "circle",
+          "label": "VOLCANO",
+          "radii": [
+            20
+          ],
+          "delay": 1.5,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Circle on each volcano left by the fissures, radius from the user. Fill time is a guess."
+        },
+        {
+          "skill": "RattleCageChangeStance",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "STANCE AOE",
+          "radii": [
+            70
+          ],
+          "onCaster": true,
+          "delay": 2.0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Circle around the boss, size from the user. Delay is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [

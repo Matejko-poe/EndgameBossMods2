@@ -123,6 +123,8 @@ public partial class EndgameBossMods
         EnsureSettingNodes();
         MarkPreview();
         Chk("Enable plugin", Settings.Enable);
+        if (ImGui.Button("Reload boss data (JSON)")) ReloadData();
+        if (!string.IsNullOrEmpty(_reloadStatus)) TW(_reloadStatus);
         TD("Sections below: blue = what is shown, teal = where it is placed + TEST, green = lines, red = recording, orange = manual scan, grey = debug.");
 
         if (Section("1. DISPLAY - what is shown", new Vector4N(0.25f, 0.5f, 1f, 1f), true))
@@ -176,6 +178,9 @@ public partial class EndgameBossMods
             Col("Attack-now line colour", Settings.AttackLineColor);
             Col("Soak line colour", Settings.SoakLineColor);
             Col("Danger colour", Settings.DangerColor);
+            Chk("Fill danger zones (places you don't want to be)", Settings.FillZones);
+            Col("Zone fill colour (alpha = transparency)", Settings.ZoneFillColor);
+            Chk("Show text labels on danger zones", Settings.ZoneLabels);
         }
 
         if (Section("4. RECORDING - measuring fights (files in Recordings/)", new Vector4N(0.9f, 0.25f, 0.25f, 1f)))

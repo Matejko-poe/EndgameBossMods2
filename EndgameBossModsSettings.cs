@@ -42,6 +42,10 @@ public class EndgameBossModsSettings : ISettings
     public ToggleNode LineToSoak { get; set; } = new(true);
     public ToggleNode DrawDanger { get; set; } = new(true);
     public RangeNode<float> DangerRadius { get; set; } = new(12f, 3f, 40f);
+    /// <summary>Fill every "do not stand here" zone, in the world.</summary>
+    public ToggleNode FillZones { get; set; } = new(true);
+    public ColorNode ZoneFillColor { get; set; } = Color.FromArgb(60, 255, 0, 0);
+    public ToggleNode ZoneLabels { get; set; } = new(true);
     public ColorNode DangerColor { get; set; } = Color.FromArgb(200, 255, 0, 255);
     public ToggleNode DrawInWorld { get; set; } = new(true);
     public ToggleNode DrawOnMap { get; set; } = new(true);

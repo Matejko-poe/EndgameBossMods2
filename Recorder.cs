@@ -19,6 +19,13 @@ namespace EndgameBossMods2;
 public sealed class Recorder : IDisposable
 {
     private readonly Stopwatch _clock = new();
+
+    /// <summary>Game paused: recording time stands still.</summary>
+    public void SetPaused(bool paused)
+    {
+        if (!IsOpen) return;
+        if (paused) _clock.Stop(); else _clock.Start();
+    }
     private BlockingCollection<(double T, string Type, object Data)> _queue;
     private Thread _thread;
     private StreamWriter _w;
