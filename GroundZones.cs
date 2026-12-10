@@ -64,7 +64,7 @@ public partial class EndgameBossMods
     // ---- ground circles: zones aimed at a point, read from actor actions (no entity exists for them) ----
     // "current" source (Asinia Delayed Blast): a cast is new when the skill was not current a moment ago or the destination changed.
     // "detached" source (Geonor moonbeams): every matching DetachedActions entry is its own zone, new when its point first shows up.
-    private class CircleMark { public Vector3N Pos; public Vector3N From; public double Start; public int Index; public GroundCircleDef Def; public uint EntityId; public uint CasterId; public bool Locked; public double Held; public bool Gone; }
+    private class CircleMark { public Vector3N Pos; public Vector3N From; public double Start; public int Index; public GroundCircleDef Def; public uint EntityId; public uint CasterId; public bool Locked; public double Held; public bool Gone; public float Prog; }
     private readonly List<CircleMark> _circles = new();
     private readonly Dictionary<(uint, GroundCircleDef), (int X, int Y, double Seen, double Last, int Count)> _circleCasts = new();
     private readonly Dictionary<(uint, GroundCircleDef), float> _circleProg = new();
@@ -115,7 +115,7 @@ public partial class EndgameBossMods
 
     private void ScanGroundCircles(double now)
     {
-        _circles.RemoveAll(c => c.EntityId == 0 && (c.Def.HoldWhileCasting ? now - c.Held > CircleLingerSec : now - c.Start > c.Def.Delay + CircleLingerSec));   // entity zones live as long as their entity
+        _circles.RemoveAll(c => c.EntityId == 0 && (c.Def.HoldWhileCasting || c.Def.HitAt > 0 ? now - c.Held > Math.Max(CircleLingerSec, c.Def.LingerSec) : now - c.Start > c.Def.Delay + CircleLingerSec));   // entity zones live as long as their entity
         foreach (var (enc, monsters) in _zoneBosses)
         foreach (var def in enc.GroundCircles)
         {
@@ -157,7 +157,8 @@ public partial class EndgameBossMods
                     {
                         var act = actor.CurrentAction;
                         if (act?.Skill?.Name != def.Skill) continue;
-                        if (def.IgnoreWhileMoving && actor.isMoving) continue;   // not counted as seen, so the real cast starts a fresh zone
+                        // not counted as seen, so the real cast starts a fresh zone; a cast already drawn keeps updating if the caster steps
+                        if (def.IgnoreWhileMoving && actor.isMoving && !_circles.Any(c => c.Def == def && c.CasterId == e.Id && now - c.Held <= 0.3)) continue;
                         int dx = act.DestinationX, dy = act.DestinationY;
                         _circleCasts.TryGetValue((e.Id, def), out var st);
                         if (def.LatestOnly)
@@ -177,10 +178,12 @@ public partial class EndgameBossMods
                             }
                             _circleCasts[(e.Id, def)] = (dx, dy, now, now, count);
                             var live = _circles.FindLast(c => c.Def == def && c.CasterId == e.Id);
-                            if (live != null) live.Held = now;
+                            if (live != null) { live.Held = now; if (float.IsFinite(prog)) live.Prog = prog; }
                             if (live != null && !live.Locked)
                             {
-                                live.Pos = AimPoint(def, e, dx, dy, live.Pos.Z);   // move it, the countdown keeps running
+                                live.Pos = AimPoint(def, e, dx, dy, live.Pos.Z - def.ZOffset);   // move it, the countdown keeps running
+                                if (def.Follow) live.From = new Vector3N(e.GridPos.X * GridToWorld, e.GridPos.Y * GridToWorld, e.Pos.Z);
+                                if (def.Spin != 0 && float.IsFinite(prog)) live.Pos = Turned(live.From, live.Pos, def.Spin * Math.Max(prog - def.SpinFrom, 0f));
                                 if (def.LockAt > 0 && prog >= def.LockAt) live.Locked = true;
                             }
                             // aim log: the last progress at which dest still changed (while the player moves) is the real lock point
@@ -220,7 +223,7 @@ public partial class EndgameBossMods
         }
         var present = new HashSet<uint>();
         var ends = new List<Entity>();   // "link"
-        foreach (var kind in new[] { EntityType.None, EntityType.Effect, EntityType.Monster, EntityType.MiscellaneousObjects })
+        foreach (var kind in new[] { EntityType.None, EntityType.Effect, EntityType.Monster, EntityType.MiscellaneousObjects, EntityType.Terrain })
         {
             List<Entity> list;
             try { list = GameController.EntityListWrapper.ValidEntitiesByType[kind].ToList(); } catch { continue; }
@@ -229,6 +232,8 @@ public partial class EndgameBossMods
                 if (!e.IsValid || !(e.Path ?? "").Contains(def.Path, StringComparison.Ordinal)) continue;
                 if (!string.IsNullOrEmpty(def.Visual) && !VisualOf(e).Contains(def.Visual, StringComparison.OrdinalIgnoreCase)) continue;
                 if (def.AliveOnly && !e.IsAlive) continue;
+                if (!string.IsNullOrEmpty(def.HasBuff) && !(e.GetComponent<Buffs>()?.BuffsList?.Any(b => b.Name == def.HasBuff) ?? false)) continue;
+                if (!string.IsNullOrEmpty(def.HasState) && !(e.GetComponent<StateMachine>()?.States?.Any(t => t.Name == def.HasState && t.Value > 0) ?? false)) continue;
                 if (def.BornDuring.Count > 0 || def.NotBornDuring.Count > 0)
                 {
                     // tells apart identical objects made by different skills
@@ -253,6 +258,17 @@ public partial class EndgameBossMods
                     lane.Pos = lane.From + new Vector3N(MathF.Cos(a), MathF.Sin(a), 0) * ((def.Length > 0 ? def.Length : 100f) * GridToWorld);
                     continue;
                 }
+                if (def.FromBoss)
+                {
+                    // beam from the boss to each target object, both ends followed
+                    var source = bosses.FirstOrDefault(b => b.IsValid && b.IsAlive);
+                    if (source == null) continue;
+                    var beam = _circles.FirstOrDefault(c => c.EntityId == e.Id && c.Def == def);
+                    if (beam == null) _circles.Add(beam = new CircleMark { Start = now, Def = def, EntityId = e.Id });
+                    beam.From = new Vector3N(source.GridPos.X * GridToWorld, source.GridPos.Y * GridToWorld, _playerPos.Z);
+                    beam.Pos = new Vector3N(e.Pos.X, e.Pos.Y, _playerPos.Z);
+                    continue;
+                }
                 if (def.AwayFromBoss)
                 {
                     var boss = bosses.FirstOrDefault(b => b.IsValid && b.IsAlive);
@@ -266,15 +282,16 @@ public partial class EndgameBossMods
                     continue;
                 }
                 var placed = _circles.FirstOrDefault(c => c.EntityId == e.Id && c.Def == def);
+                var spot = def.PlayerHeight ? new Vector3N(e.Pos.X, e.Pos.Y, _playerPos.Z) : e.Pos;
                 if (placed != null)
                 {
-                    if (def.Follow) placed.Pos = placed.From = e.Pos;
+                    if (def.Follow) placed.Pos = placed.From = spot;
                     if (!placed.Gone && !string.IsNullOrEmpty(def.GoneAnim) && Convert.ToString(SafeAnim(e)) == def.GoneAnim) placed.Gone = true;
                     continue;
                 }
                 // "waveSec": objects appearing close together go off together, so they share the countdown of the first one
                 var first = def.WaveSec > 0 ? _circles.Where(c => c.Def == def && now - c.Start <= def.WaveSec).Select(c => c.Start).DefaultIfEmpty(now).Min() : now;
-                _circles.Add(new CircleMark { Pos = e.Pos, From = e.Pos, Start = first, Def = def, EntityId = e.Id });
+                _circles.Add(new CircleMark { Pos = spot, From = spot, Start = first, Def = def, EntityId = e.Id });
                 if (_rec.IsOpen) _rec.Write("circle", new { id = e.Id, path = def.Path, dest = new { x = Math.Round(e.GridPos.X, 1), y = Math.Round(e.GridPos.Y, 1) } });
             }
         }
@@ -357,13 +374,34 @@ public partial class EndgameBossMods
         if (_rec.IsOpen) _rec.Write("circle", new { id = caster.Id, skill = def.Skill, idx, dest = new { x = dx, y = dy }, caster = new { x = Math.Round(caster.GridPos.X, 1), y = Math.Round(caster.GridPos.Y, 1) }, player = new { x = Math.Round(_playerGrid.X, 1), y = Math.Round(_playerGrid.Y, 1) } });
     }
 
-    private static Vector3N AimPoint(GroundCircleDef def, Entity caster, int dx, int dy, float z)
+    private Vector3N AimPoint(GroundCircleDef def, Entity caster, int dx, int dy, float z)
+    {
+        var point = FlatAimPoint(def, caster, dx, dy, z);
+        if (def.GroundHeight) point.Z = GameController.IngameState.Data.GetTerrainHeightAt(new Vector2N(point.X / GridToWorld, point.Y / GridToWorld));
+        point.Z += def.ZOffset;
+        return point;
+    }
+
+    /// <summary>The point turned clockwise (as seen on screen) around the origin.</summary>
+    private static Vector3N Turned(Vector3N origin, Vector3N point, float degrees)
+    {
+        var (sin, cos) = MathF.SinCos(-degrees * MathF.PI / 180f);
+        var d = point - origin;
+        return new Vector3N(origin.X + d.X * cos - d.Y * sin, origin.Y + d.X * sin + d.Y * cos, point.Z);
+    }
+
+    private static Vector3N FlatAimPoint(GroundCircleDef def, Entity caster, int dx, int dy, float z)
     {
         if (def.OnCaster) return new Vector3N(caster.GridPos.X * GridToWorld, caster.GridPos.Y * GridToWorld, z);
         if (!def.Facing)
         {
             var off = new Vector2N(dx - caster.GridPos.X, dy - caster.GridPos.Y);
             var at = def.MaxRange > 0 && off.Length() > def.MaxRange ? caster.GridPos + Vector2N.Normalize(off) * def.MaxRange : new Vector2N(dx, dy);
+            if (def.PastAim != 0)
+            {
+                var ahead = (caster.GetComponent<Positioned>()?.Rotation ?? 0f) - MathF.PI / 2f;
+                at += new Vector2N(MathF.Cos(ahead), MathF.Sin(ahead)) * def.PastAim;
+            }
             return new Vector3N(at.X * GridToWorld, at.Y * GridToWorld, z);
         }
         // Positioned.Rotation is a quarter turn ahead of the grid-space facing (calibrated on recorded melee hits)
@@ -394,6 +432,13 @@ public partial class EndgameBossMods
             var owner = _zoneBosses.FirstOrDefault(z => z.Enc.GroundCircles.Contains(def)).Enc;
             if (owner != null && !Opt(owner.Id, "danger")) continue;
             var fill = (float)Math.Clamp((now - m.Start) / Math.Max(def.Delay, 0.01f), 0.05, 1.0);
+            if (def.HideAt > 0 && m.Prog > def.HideAt) continue;   // first part of a multi-part cast is over
+            if (def.HitAt > 0)
+            {
+                // timed by the cast animation instead of seconds (a later part of a multi-hit cast)
+                if (m.Prog < def.ShowFrom) continue;
+                fill = Math.Clamp((m.Prog - def.ShowFrom) / Math.Max(def.HitAt - def.ShowFrom, 0.01f), 0.05f, 1f);
+            }
             var radius = def.Radii.Count > 0 ? def.Radii[Math.Min(m.Index, def.Radii.Count - 1)] : Settings.DangerRadius.Value;
             var rw = radius * GridToWorld;
             // casts with a lock point: thin while still aiming, thick yellow once locked
@@ -407,9 +452,15 @@ public partial class EndgameBossMods
                         var end = m.Pos;
                         var aim = m.Pos - m.From;
                         if (def.Length > 0 && aim.LengthSquared() > 1f) end = m.From + Vector3N.Normalize(aim) * (def.Length * GridToWorld);
-                        FillLine(dl, camera, m.From, end, rw);
-                        DrawZoneLine(dl, camera, m.From, end, rw, zoneCol, thick);
-                        if (def.Delay > 0.05f) DrawZoneLine(dl, camera, m.From, Vector3N.Lerp(m.From, end, fill), rw, 0xFFFFFFFF, 2f);
+                        var begin = m.From;
+                        if (def.StartAt != 0 && aim.LengthSquared() > 1f)
+                        {
+                            var gap = Vector3N.Normalize(aim) * (def.StartAt * GridToWorld);
+                            begin += gap; end += gap;
+                        }
+                        FillLine(dl, camera, begin, end, rw);
+                        DrawZoneLine(dl, camera, begin, end, rw, zoneCol, thick);
+                        if (def.Delay > 0.05f || def.HitAt > 0) DrawZoneLine(dl, camera, begin, Vector3N.Lerp(begin, end, fill), rw, 0xFFFFFFFF, 2f);
                         break;
                     case "cone":
                         // "atAim": the cone starts on the aim point and carries on away from where the caster was
@@ -574,6 +625,10 @@ public class GroundCircleDef
     [JsonProperty("innerRadius")] public float InnerRadius { get; set; }
     /// <summary>"line" shape: fixed length in grid units from the caster toward the point. 0 = the line ends at the point.</summary>
     [JsonProperty("length")] public float Length { get; set; }
+    /// <summary>"line" shape: grid units between the caster and the start of the line; the length is kept.</summary>
+    [JsonProperty("startAt")] public float StartAt { get; set; }
+    /// <summary>Without facing: grid units added past the action's destination, along the caster's facing.</summary>
+    [JsonProperty("pastAim")] public float PastAim { get; set; }
     /// <summary>"cone" shape: full opening angle in degrees.</summary>
     [JsonProperty("angle")] public float Angle { get; set; } = 60f;
     /// <summary>Seconds from first sighting until the damage (the white outline fills over this time).</summary>
@@ -632,16 +687,38 @@ public class GroundCircleDef
     [JsonProperty("whileCasting")] public bool WhileCasting { get; set; }
     /// <summary>"entity" source, "line" shape: join the two matching objects instead of drawing on each.</summary>
     [JsonProperty("link")] public bool Link { get; set; }
-    /// <summary>"entity" source: the zone moves with its object.</summary>
+    /// <summary>"entity" source: the zone moves with its object. With latestOnly casts: the zone's start moves with the caster.</summary>
     [JsonProperty("follow")] public bool Follow { get; set; }
     /// <summary>"entity" source: only objects that first appeared while a boss was casting one of these.</summary>
     [JsonProperty("bornDuring")] public List<string> BornDuring { get; set; } = new();
     /// <summary>"entity" source: skip objects that first appeared while a boss was casting one of these.</summary>
     [JsonProperty("notBornDuring")] public List<string> NotBornDuring { get; set; } = new();
-    /// <summary>With whileCasting: seconds the zone stays after the cast ends.</summary>
+    /// <summary>With whileCasting or holdWhileCasting: seconds the zone stays after the cast ends.</summary>
     [JsonProperty("lingerSec")] public float LingerSec { get; set; }
     /// <summary>"entity" source: skip objects that are dead (spent invisible monsters stay in the list).</summary>
     [JsonProperty("aliveOnly")] public bool AliveOnly { get; set; }
+    /// <summary>"entity" source: only objects that currently have this buff.</summary>
+    [JsonProperty("hasBuff")] public string HasBuff { get; set; }
+    /// <summary>With latestOnly and hitAt: animation progress (0..1) at which the zone appears.</summary>
+    [JsonProperty("showFrom")] public float ShowFrom { get; set; }
+    /// <summary>With latestOnly: animation progress of the hit; the zone fills up to it and "delay" is ignored. 0 = fill by "delay".</summary>
+    [JsonProperty("hitAt")] public float HitAt { get; set; }
+    /// <summary>With latestOnly: animation progress after which the zone is no longer drawn. 0 = never.</summary>
+    [JsonProperty("hideAt")] public float HideAt { get; set; }
+    /// <summary>"entity" source, "line" shape: from the boss to each matching object.</summary>
+    [JsonProperty("fromBoss")] public bool FromBoss { get; set; }
+    /// <summary>"entity" source: only while this StateMachine state of the object is above 0 (an armed crystal).</summary>
+    [JsonProperty("hasState")] public string HasState { get; set; }
+    /// <summary>"entity" source: draw at the player's height, for objects whose own height is not the floor.</summary>
+    [JsonProperty("playerHeight")] public bool PlayerHeight { get; set; }
+    /// <summary>"current" source: draw at the floor height of the aimed spot instead of the player's height.</summary>
+    [JsonProperty("groundHeight")] public bool GroundHeight { get; set; }
+    /// <summary>"current" source: world units to lower (positive) or raise the drawing, to line it up with the effect.</summary>
+    [JsonProperty("zOffset")] public float ZOffset { get; set; }
+    /// <summary>With latestOnly and follow: degrees the zone turns clockwise over the whole cast animation, for attacks whose turning the caster's facing does not show.</summary>
+    [JsonProperty("spin")] public float Spin { get; set; }
+    /// <summary>With spin: animation progress at which the turning starts.</summary>
+    [JsonProperty("spinFrom")] public float SpinFrom { get; set; }
     /// <summary>false = sizes and delay are placeholders, not measured.</summary>
     [JsonProperty("measured")] public bool Measured { get; set; }
     [JsonProperty("note")] public string Note { get; set; }
