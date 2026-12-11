@@ -66,6 +66,7 @@ public partial class EndgameBossMods
     // "detached" source (Geonor moonbeams): every matching DetachedActions entry is its own zone, new when its point first shows up.
     private class CircleMark { public Vector3N Pos; public Vector3N From; public double Start; public int Index; public GroundCircleDef Def; public uint EntityId; public uint CasterId; public bool Locked; public double Held; public bool Gone; public float Prog; }
     private readonly List<CircleMark> _circles = new();
+    private uint _zoneFill;   // fill colour of the zone being drawn
     private readonly Dictionary<(uint, GroundCircleDef), (int X, int Y, double Seen, double Last, int Count)> _circleCasts = new();
     private readonly Dictionary<(uint, GroundCircleDef), float> _circleProg = new();
     private readonly Dictionary<(uint Id, string Skill, int X, int Y), double> _circleDetached = new();
@@ -223,7 +224,7 @@ public partial class EndgameBossMods
         }
         var present = new HashSet<uint>();
         var ends = new List<Entity>();   // "link"
-        foreach (var kind in new[] { EntityType.None, EntityType.Effect, EntityType.Monster, EntityType.MiscellaneousObjects, EntityType.Terrain })
+        foreach (var kind in new[] { EntityType.None, EntityType.Effect, EntityType.Monster, EntityType.MiscellaneousObjects, EntityType.Terrain, EntityType.TriggerableBlockage })
         {
             List<Entity> list;
             try { list = GameController.EntityListWrapper.ValidEntitiesByType[kind].ToList(); } catch { continue; }
@@ -232,6 +233,7 @@ public partial class EndgameBossMods
                 if (!e.IsValid || !(e.Path ?? "").Contains(def.Path, StringComparison.Ordinal)) continue;
                 if (!string.IsNullOrEmpty(def.Visual) && !VisualOf(e).Contains(def.Visual, StringComparison.OrdinalIgnoreCase)) continue;
                 if (def.AliveOnly && !e.IsAlive) continue;
+                if (!string.IsNullOrEmpty(def.Anim) && Convert.ToString(SafeAnim(e)) != def.Anim) continue;
                 if (!string.IsNullOrEmpty(def.HasBuff) && !(e.GetComponent<Buffs>()?.BuffsList?.Any(b => b.Name == def.HasBuff) ?? false)) continue;
                 if (!string.IsNullOrEmpty(def.HasState) && !(e.GetComponent<StateMachine>()?.States?.Any(t => t.Name == def.HasState && t.Value > 0) ?? false)) continue;
                 if (def.BornDuring.Count > 0 || def.NotBornDuring.Count > 0)
@@ -243,7 +245,7 @@ public partial class EndgameBossMods
                     if (def.NotBornDuring.Contains(born)) continue;
                 }
                 present.Add(e.Id);
-                if (def.Link) { ends.Add(e); continue; }
+                if (def.Link || def.Gaps) { ends.Add(e); continue; }
                 if (def.Facing)
                 {
                     // lane from the object along its own facing (a charging clone)
@@ -269,9 +271,19 @@ public partial class EndgameBossMods
                     beam.Pos = new Vector3N(e.Pos.X, e.Pos.Y, _playerPos.Z);
                     continue;
                 }
+                if (def.Span.Count == 4)
+                {
+                    // fixed arena area: a segment placed by grid offsets from the object (an arena centre marker)
+                    var area = _circles.FirstOrDefault(c => c.EntityId == e.Id && c.Def == def);
+                    if (area == null) _circles.Add(area = new CircleMark { Start = now, Def = def, EntityId = e.Id });
+                    area.From = new Vector3N((e.GridPos.X + def.Span[0]) * GridToWorld, (e.GridPos.Y + def.Span[1]) * GridToWorld, _playerPos.Z);
+                    area.Pos = new Vector3N((e.GridPos.X + def.Span[2]) * GridToWorld, (e.GridPos.Y + def.Span[3]) * GridToWorld, _playerPos.Z);
+                    continue;
+                }
                 if (def.AwayFromBoss)
                 {
-                    var boss = bosses.FirstOrDefault(b => b.IsValid && b.IsAlive);
+                    var boss = string.IsNullOrEmpty(def.AwayFrom) ? bosses.FirstOrDefault(b => b.IsValid && b.IsAlive)
+                        : GameController.EntityListWrapper.OnlyValidEntities.FirstOrDefault(a => (a.Path ?? "").Contains(def.AwayFrom, StringComparison.Ordinal));
                     if (boss == null) continue;
                     var out_ = new Vector3N(e.Pos.X - boss.GridPos.X * GridToWorld, e.Pos.Y - boss.GridPos.Y * GridToWorld, 0);
                     if (out_.LengthSquared() < 1f) continue;
@@ -295,6 +307,7 @@ public partial class EndgameBossMods
                 if (_rec.IsOpen) _rec.Write("circle", new { id = e.Id, path = def.Path, dest = new { x = Math.Round(e.GridPos.X, 1), y = Math.Round(e.GridPos.Y, 1) } });
             }
         }
+        if (def.Gaps) { MarkGaps(def, ends, now); return; }
         if (def.Link)
         {
             // line between two objects, rebuilt every scan so it follows them
@@ -308,6 +321,38 @@ public partial class EndgameBossMods
             return;
         }
         _circles.RemoveAll(c => c.Def == def && !present.Contains(c.EntityId));
+    }
+
+    // "gaps": walls of objects running along grid Y with some left out (a maze). "circle" marks each hole, "line" joins them into a route.
+    private void MarkGaps(GroundCircleDef def, List<Entity> objects, double now)
+    {
+        _circles.RemoveAll(c => c.Def == def);
+        var walls = new List<List<Entity>>();
+        foreach (var e in objects.OrderBy(o => o.GridPos.X))
+        {
+            if (walls.Count == 0 || e.GridPos.X - walls[^1][^1].GridPos.X > 5f) walls.Add(new List<Entity>());
+            walls[^1].Add(e);
+        }
+        var rows = walls.Select(w => w.Select(o => o.GridPos.Y).OrderBy(y => y).ToList()).ToList();
+        // the normal distance between two neighbours, taken from the objects themselves
+        var step = rows.SelectMany(r => r.Zip(r.Skip(1), (a, b) => b - a)).Where(d => d > 5f).DefaultIfEmpty(0f).Min();
+        if (step <= 0f) return;
+        float first = rows.Min(r => r[0]), last = rows.Max(r => r[^1]);
+        Vector3N? previous = null;
+        for (var w = 0; w < walls.Count; w++)
+        {
+            var x = walls[w].Average(o => o.GridPos.X);
+            var ys = rows[w].Prepend(first - step).Append(last + step).ToList();   // so a hole at either end counts too
+            for (var i = 0; i + 1 < ys.Count; i++)
+            {
+                if (ys[i + 1] - ys[i] < step * 1.5f) continue;
+                var hole = new Vector3N(x * GridToWorld, (ys[i] + ys[i + 1]) / 2f * GridToWorld, _playerPos.Z);
+                var id = walls[w][0].Id;
+                if (def.Shape != "line") _circles.Add(new CircleMark { Pos = hole, From = hole, Start = now, Def = def, EntityId = id });
+                else if (previous is { } from) _circles.Add(new CircleMark { From = from, Pos = hole, Start = now, Def = def, EntityId = id });
+                previous = hole;
+            }
+        }
     }
 
     // Projectiles are not in the entity list: they hang off the caster's DetachedActions, and carry their own start and target (world units).
@@ -330,12 +375,15 @@ public partial class EndgameBossMods
                     var pos = proj?.GetComponent<Positioned>();
                     if (pos == null) continue;
                     var start = pos.TravelStart; var target = pos.TravelTarget;
-                    if (target.LengthSquared() < 1f) continue;
+                    if (!def.Follow && target.LengthSquared() < 1f) continue;
                     present.Add(proj.Id);
                     var flies = e.Pos.Z - proj.Pos.Z;   // Z points down
                     if (flies > 0 && flies < 1000) _flightHeight[def.Skill] = flies;
-                    if (_circles.Any(c => c.EntityId == proj.Id && c.Def == def)) continue;
-                    _circles.Add(new CircleMark { From = new Vector3N(start.X, start.Y, _playerPos.Z), Pos = new Vector3N(target.X, target.Y, _playerPos.Z), Start = now, Def = def, EntityId = proj.Id, CasterId = e.Id });
+                    // "follow": the mark rides the projectile itself (weaving projectiles), instead of its start->target path
+                    var at = def.Follow ? new Vector3N(proj.Pos.X, proj.Pos.Y, _playerPos.Z) : new Vector3N(target.X, target.Y, _playerPos.Z);
+                    var old = _circles.FirstOrDefault(c => c.EntityId == proj.Id && c.Def == def);
+                    if (old != null) { if (def.Follow) old.Pos = at; continue; }
+                    _circles.Add(new CircleMark { From = new Vector3N(start.X, start.Y, _playerPos.Z), Pos = at, Start = now, Def = def, EntityId = proj.Id, CasterId = e.Id });
                     // calibration data for a "fan" entry: each shard's angle relative to the cast's aim point
                     if (_rec.IsOpen)
                     {
@@ -429,6 +477,7 @@ public partial class EndgameBossMods
             var def = m.Def;
             if (def.Hidden) continue;
             if (m.Gone || (def.HideAfter > 0 && now - m.Start > def.HideAfter)) continue;
+            if (def.ShowAfter > 0 && now - m.Start < def.ShowAfter) continue;   // a later stage of a growing attack
             var owner = _zoneBosses.FirstOrDefault(z => z.Enc.GroundCircles.Contains(def)).Enc;
             if (owner != null && !Opt(owner.Id, "danger")) continue;
             var fill = (float)Math.Clamp((now - m.Start) / Math.Max(def.Delay, 0.01f), 0.05, 1.0);
@@ -442,7 +491,9 @@ public partial class EndgameBossMods
             var radius = def.Radii.Count > 0 ? def.Radii[Math.Min(m.Index, def.Radii.Count - 1)] : Settings.DangerRadius.Value;
             var rw = radius * GridToWorld;
             // casts with a lock point: thin while still aiming, thick yellow once locked
-            var zoneCol = m.Locked ? 0xFF00FFFFu : col;
+            var zoneCol = m.Locked ? 0xFF00FFFFu : def.Safe ? Settings.SoakLineColor.Value.ToImgui() : col;
+            // a "safe" zone is somewhere to stand: same colour as the soak lines, see-through like the danger fill
+            _zoneFill = def.Safe ? (Settings.SoakLineColor.Value.ToImgui() & 0x00FFFFFFu) | 0x3C000000u : Settings.ZoneFillColor.Value.ToImgui();
             var thick = m.Locked ? 5f : def.LockAt > 0 ? 1.5f : 2.5f;
             if (Settings.DrawInWorld.Value)
             {
@@ -516,7 +567,7 @@ public partial class EndgameBossMods
                 if (Settings.ZoneLabels.Value && c != Vector2N.Zero && !string.IsNullOrEmpty(def.Label)) dl.AddText(c + new Vector2N(-12, -8), m.Locked ? zoneCol : 0xFFFFFFFF, text);
             }
             if (Settings.DrawOnMap.Value && _largeMap != null && _playerRender != null)
-                dl.AddCircle(WorldToMap(m.Pos), 4f, col, 12, 2f);
+                dl.AddCircle(WorldToMap(m.Pos), 4f, def.Safe ? zoneCol : col, 12, 2f);
         }
     }
 
@@ -532,14 +583,14 @@ public partial class EndgameBossMods
         if (!Settings.FillZones.Value || halfWidth <= 0) return;
         var a = MathF.Atan2(to.Y - from.Y, to.X - from.X);
         var side = new Vector3N(-MathF.Sin(a) * halfWidth, MathF.Cos(a) * halfWidth, 0);
-        FillQuad(dl, camera, from + side, to + side, to - side, from - side, Settings.ZoneFillColor.Value.ToImgui());
+        FillQuad(dl, camera, from + side, to + side, to - side, from - side, _zoneFill);
     }
 
     /// <summary>Slice of a disc or ring around centre; inner = 0 gives a full circle or cone.</summary>
     private void FillArc(ImDrawListPtr dl, Camera camera, Vector3N centre, float inner, float outer, float startRad, float spanRad)
     {
         if (!Settings.FillZones.Value) return;
-        var col = Settings.ZoneFillColor.Value.ToImgui();
+        var col = _zoneFill;
         const int steps = 32;
         if (inner > 0)
         {
@@ -648,6 +699,14 @@ public class GroundCircleDef
     [JsonProperty("originBack")] public float OriginBack { get; set; }
     /// <summary>"entity" source with shape "line": the lane starts at the entity (and moves with it) and points away from the boss, "length" long.</summary>
     [JsonProperty("awayFromBoss")] public bool AwayFromBoss { get; set; }
+    /// <summary>With awayFromBoss: point away from the object whose path contains this instead of from the boss.</summary>
+    [JsonProperty("awayFrom")] public string AwayFrom { get; set; }
+    /// <summary>"entity" source, "line" shape: [x1, y1, x2, y2] grid offsets from the object, for a fixed area of the arena ("radii" = half width).</summary>
+    [JsonProperty("span")] public List<float> Span { get; set; } = new();
+    /// <summary>A place to stand, not to avoid: drawn in the soak colour.</summary>
+    [JsonProperty("safe")] public bool Safe { get; set; }
+    /// <summary>"entity" source: only objects currently playing this animation (the recording's "a" value).</summary>
+    [JsonProperty("anim")] public string Anim { get; set; }
     /// <summary>Scanned and written to the recording, but not drawn.</summary>
     [JsonProperty("hidden")] public bool Hidden { get; set; }
     /// <summary>"entity" source: also require this fragment in the entity's visual (.ao) name, for effects that share one path.</summary>
@@ -662,6 +721,8 @@ public class GroundCircleDef
     [JsonProperty("oncePerCast")] public bool OncePerCast { get; set; }
     /// <summary>Stop drawing this many seconds after first sighting, for objects that outlive their hit. 0 = no limit.</summary>
     [JsonProperty("hideAfter")] public float HideAfter { get; set; }
+    /// <summary>Start drawing only this many seconds after first sighting (later stages of a growing attack).</summary>
+    [JsonProperty("showAfter")] public float ShowAfter { get; set; }
     /// <summary>"entity" source: animation id that means the object has gone off; it is no longer drawn.</summary>
     [JsonProperty("goneAnim")] public string GoneAnim { get; set; }
     /// <summary>"entity" source: objects first seen within this many seconds of an earlier one share its countdown.</summary>
@@ -687,6 +748,8 @@ public class GroundCircleDef
     [JsonProperty("whileCasting")] public bool WhileCasting { get; set; }
     /// <summary>"entity" source, "line" shape: join the two matching objects instead of drawing on each.</summary>
     [JsonProperty("link")] public bool Link { get; set; }
+    /// <summary>"entity" source: mark the holes in walls of matching objects ("circle" = each hole, "line" = a route through them).</summary>
+    [JsonProperty("gaps")] public bool Gaps { get; set; }
     /// <summary>"entity" source: the zone moves with its object. With latestOnly casts: the zone's start moves with the caster.</summary>
     [JsonProperty("follow")] public bool Follow { get; set; }
     /// <summary>"entity" source: only objects that first appeared while a boss was casting one of these.</summary>

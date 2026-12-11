@@ -7254,6 +7254,374 @@
       ],
       "wikiMonsterLevel": 46,
       "source": "https://poe2db.tw/us/Great_White_One (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "MAASSharkBossMeleeCombo2",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO 1/3",
+          "radii": [
+            40
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.35,
+          "hideAt": 0.37,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "First swing of the combo. Size is a guess; timing from recorded hits."
+        },
+        {
+          "skill": "MAASSharkBossMeleeCombo2",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO 2/3",
+          "radii": [
+            40
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.37,
+          "hitAt": 0.48,
+          "hideAt": 0.52,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Second swing of the combo. Size is a guess; timing from recorded hits."
+        },
+        {
+          "skill": "MAASSharkBossMeleeCombo2",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO 3/3",
+          "radii": [
+            40
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.52,
+          "hitAt": 0.8,
+          "hideAt": 0.85,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Third swing of the combo, after the big turn. Size and timing are guesses."
+        },
+        {
+          "skill": "MAASSharkBossMeleeCombo",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO 1/3",
+          "radii": [
+            40
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.35,
+          "hideAt": 0.37,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "First swing of the combo. Size is a guess; timing from recorded hits."
+        },
+        {
+          "skill": "MAASSharkBossMeleeCombo",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO 2/3",
+          "radii": [
+            40
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.37,
+          "hitAt": 0.48,
+          "hideAt": 0.52,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Second swing of the combo. Size is a guess; timing from recorded hits."
+        },
+        {
+          "skill": "MAASSharkBossMeleeCombo",
+          "source": "current",
+          "shape": "cone",
+          "label": "COMBO 3/3",
+          "radii": [
+            40
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.52,
+          "hitAt": 0.8,
+          "hideAt": 0.85,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Third swing of the combo, after the big turn. Size and timing are guesses."
+        },
+        {
+          "skill": "MAASSharkBossMelee180",
+          "source": "current",
+          "shape": "cone",
+          "label": "TURN STRIKE",
+          "radii": [
+            40
+          ],
+          "angle": 120,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Turns and strikes. Size is a guess."
+        },
+        {
+          "skill": "MAASSharkBossMediumRangeJumpEndAttack180",
+          "source": "current",
+          "shape": "cone",
+          "label": "LANDING STRIKE",
+          "radii": [
+            40
+          ],
+          "angle": 120,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Strike after a jump. Size and timing are guesses."
+        },
+        {
+          "skill": "MeleeAtAnimationSpeedBoss",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "BITE",
+          "radii": [
+            25
+          ],
+          "angle": 90,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.6,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Basic bite. Size is a guess."
+        },
+        {
+          "skill": "MAASSharkBossTailSpin",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "TAIL WHIP",
+          "radii": [
+            40
+          ],
+          "angle": 120,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.3,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Frontal tail whip. Length and timing estimated from recorded hits."
+        },
+        {
+          "skill": "PiranhaGround",
+          "source": "entity",
+          "path": "GreatWhiteOne/PiranhaGround",
+          "shape": "circle",
+          "label": "PIRANHAS",
+          "radii": [
+            15
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Piranha patches on the ground."
+        },
+        {
+          "skill": "MDSharkBossFishnado",
+          "source": "entity",
+          "path": "InvisibleFire/MDSharkBossFishnado",
+          "shape": "circle",
+          "label": "TORNADO",
+          "radii": [
+            12
+          ],
+          "aliveOnly": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Moving fish tornadoes. Radius is a guess."
+        },
+        {
+          "skill": "MDSharkBossFin",
+          "source": "entity",
+          "path": "InvisibleFire/MDSharkBossFin",
+          "shape": "circle",
+          "label": "FIN",
+          "radii": [
+            15
+          ],
+          "aliveOnly": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Fin swimming while the shark is under the sand. Radius is a guess."
+        },
+        {
+          "skill": "MAASSharkBossMediumRangeJumpEndAttack",
+          "source": "current",
+          "shape": "cone",
+          "label": "LANDING LUNGE",
+          "radii": [
+            70
+          ],
+          "angle": 120,
+          "facing": true,
+          "hitAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Strike after a jump with a 34 forward lunge (from the animation file). Size and timing are guesses."
+        },
+        {
+          "skill": "GASharkBossBurrowedBite",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "ERUPTION BITE",
+          "radii": [
+            25
+          ],
+          "onCaster": true,
+          "follow": true,
+          "hitAt": 0.65,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Bite from under the sand, around itself. Radius is a guess."
+        },
+        {
+          "skill": "EAASharkBossBurrowEmerge",
+          "source": "current",
+          "shape": "circle",
+          "label": "SURFACING",
+          "radii": [
+            30
+          ],
+          "onCaster": true,
+          "hitAt": 0.1,
+          "lockAt": 0.05,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Where it comes out of the sand; damage is at the very start. Radius is a guess."
+        },
+        {
+          "skill": "EAASharkBossBurrowEmergeFast",
+          "source": "current",
+          "shape": "circle",
+          "label": "SURFACING",
+          "radii": [
+            30
+          ],
+          "onCaster": true,
+          "hitAt": 0.1,
+          "lockAt": 0.05,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Where it comes out of the sand. Radius is a guess."
+        },
+        {
+          "skill": "EAASharkBossBurrowEmergeFast",
+          "source": "current",
+          "shape": "line",
+          "label": "RUSH",
+          "radii": [
+            15
+          ],
+          "length": 85,
+          "facing": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Rush after surfacing, 83 forward in the animation file. Width and timing are guesses."
+        },
+        {
+          "skill": "EAASharkBossSandnado",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "SANDNADO",
+          "radii": [
+            50
+          ],
+          "onCaster": true,
+          "follow": true,
+          "hitAt": 0.32,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Grows to 50 around itself (from the animation file). Timing is a guess."
+        },
+        {
+          "skill": "EAASharkBossDiveMediumRangeNoBurrow",
+          "source": "current",
+          "shape": "circle",
+          "label": "LANDING",
+          "radii": [
+            25
+          ],
+          "length": 92,
+          "facing": true,
+          "hitAt": 0.65,
+          "lockAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Where the jump lands, 92 ahead. Radius is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -7365,6 +7733,166 @@
       ],
       "wikiMonsterLevel": 47,
       "source": "https://poe2db.tw/us/Diamora%2C_Song_of_Death (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "MeleeAtAnimationSpeedUnique",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "MELEE",
+          "radii": [
+            20
+          ],
+          "angle": 90,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Basic melee. Size and timing are guesses."
+        },
+        {
+          "skill": "EASSirenBossWaveSmash",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "WAVE SMASH",
+          "radii": [
+            70
+          ],
+          "angle": 90,
+          "facing": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Double wave smash, shown for the whole cast. Shape and size are guesses."
+        },
+        {
+          "skill": "EDSSirenBossScreech",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "SCREECH",
+          "radii": [
+            60
+          ],
+          "angle": 90,
+          "facing": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Screech, shown for the whole cast. Shape and size are guesses."
+        },
+        {
+          "skill": "GSSirenBossWaterJet",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "fan",
+          "label": "WATER JETS",
+          "radii": [
+            5
+          ],
+          "count": 3,
+          "angle": 60,
+          "length": 80,
+          "facing": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Triple water jet. Spread and length are guesses."
+        },
+        {
+          "skill": "EASSirenBossGeyserChase",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "GEYSER",
+          "radii": [
+            15
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "At the cast's target. Placement and radius are guesses."
+        },
+        {
+          "skill": "SirenBossWaterSpout",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "WATER SPOUT",
+          "radii": [
+            25
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "At the cast's target. Placement and radius are guesses."
+        },
+        {
+          "skill": "SirenBossWaterBall",
+          "source": "entity",
+          "path": "SirenMonster/SirenBossWaterBall",
+          "shape": "circle",
+          "label": "WATER ORB",
+          "radii": [
+            12
+          ],
+          "aliveOnly": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Water orb object. Radius is a guess."
+        },
+        {
+          "skill": "EASSirenBossJumpSlash",
+          "source": "current",
+          "shape": "line",
+          "label": "CHARGE",
+          "radii": [
+            12
+          ],
+          "length": 120,
+          "facing": true,
+          "hitAt": 0.8,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Jump across the ring along its facing; recorded travel was 117. Width is a guess."
+        },
+        {
+          "skill": "SirenWaterVortex",
+          "source": "entity",
+          "path": "ground_effects/VisibleServerGroundEffect",
+          "visual": "Siren/WaterGeyserGroundEffect",
+          "shape": "circle",
+          "label": "TORNADO",
+          "radii": [
+            12
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Water vortexes left by geysers and the charge. Radius is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -7462,6 +7990,75 @@
       ],
       "wikiMonsterLevel": 46,
       "source": "https://poe2db.tw/us/Scourge_of_the_Skies (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "vomit_grd",
+          "source": "entity",
+          "path": "ground_effects/VisibleServerGroundEffect",
+          "visual": "MutantBird/ao/vomit_grd",
+          "shape": "circle",
+          "label": "VOMIT",
+          "radii": [
+            30
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Vomit patch left on the ground."
+        },
+        {
+          "skill": "EAAMutantBirdVomitPeck",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "PECK SLAM",
+          "radii": [
+            30
+          ],
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Large slam on the aimed spot. Timing is a guess."
+        },
+        {
+          "skill": "MeleeAtAnimationSpeedMutantBirdFace",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "FACE SLAM",
+          "radii": [
+            35
+          ],
+          "angle": 90,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.65,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Cone in front of the bird. Size and timing are guesses."
+        },
+        {
+          "skill": "MeleeAtAnimationSpeedUnique",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "MELEE",
+          "radii": [
+            10
+          ],
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Small melee: circle on the aimed spot. Timing is a guess."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -7698,6 +8295,141 @@
       ],
       "wikiMonsterLevel": null,
       "source": "https://poe2db.tw/us/Omniphobia%2C_Fear_Manifest (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "DeliriumPhysBossMeleeSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "MELEE SLAM",
+          "radii": [
+            25
+          ],
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle in front of the boss (the game gives the boss itself as the target). Distance and timing are guesses.",
+          "facing": true,
+          "length": 25,
+          "follow": true
+        },
+        {
+          "skill": "DeliriumBossPhysVomitSpray",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "fan",
+          "label": "VOMIT SPRAY",
+          "count": 5,
+          "angle": 60,
+          "length": 60,
+          "radii": [
+            4
+          ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Five lines fanned along the boss's facing, following as it turns. Spread, length and width are guesses.",
+          "facing": true,
+          "follow": true
+        },
+        {
+          "skill": "DeliriumBossPhysLeapSlam",
+          "source": "current",
+          "shape": "circle",
+          "label": "LEAP SLAM",
+          "radii": [
+            30
+          ],
+          "hitAt": 0.6,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Circle where the leap lands. Not hidden while moving: the leap is the attack. Timing is a guess."
+        },
+        {
+          "skill": "EmptyActionAttackDeliriumPhysBossGroundSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "facing": true,
+          "follow": true,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "shape": "circle",
+          "label": "SMASH",
+          "radii": [
+            20
+          ],
+          "length": 20,
+          "hitAt": 0.4,
+          "hideAt": 0.45,
+          "note": "First hit of the ground slam: circle in front. Size, position and timing are guesses."
+        },
+        {
+          "skill": "EmptyActionAttackDeliriumPhysBossGroundSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "facing": true,
+          "follow": true,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "shape": "line",
+          "label": "SLAM LINE",
+          "radii": [
+            12.5
+          ],
+          "length": 75,
+          "showFrom": 0.45,
+          "hitAt": 0.75,
+          "note": "Second hit of the ground slam: line in front. Timing is a guess."
+        },
+        {
+          "skill": "MeleeAtAnimationSpeedBoss",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "MELEE",
+          "radii": [
+            25
+          ],
+          "angle": 120,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Melee cone. Timing is a guess."
+        },
+        {
+          "skill": "EmptyActionAttackDeliriumPhysBossSweepCleave",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SWEEP CLEAVE",
+          "radii": [
+            12
+          ],
+          "length": 160,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Frontal line. Size and timing are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -7809,6 +8541,248 @@
       ],
       "wikiMonsterLevel": 47,
       "source": "https://poe2db.tw/us/The_Prisoner (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "MeleeAtAnimationSpeedUnique",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "MELEE",
+          "radii": [
+            20
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Basic melee. Size and timing are guesses."
+        },
+        {
+          "skill": "MeleeAtAnimationSpeedBoss",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "MELEE",
+          "radii": [
+            20
+          ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Basic melee. Size and timing are guesses."
+        },
+        {
+          "skill": "DTTPrisonerBossUnarmedLeap",
+          "source": "current",
+          "shape": "circle",
+          "label": "LEAP",
+          "radii": [
+            25
+          ],
+          "hitAt": 0.55,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "At the leap target. Radius and timing are guesses."
+        },
+        {
+          "skill": "GAPrisonerBossDoubleFistSlam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "FIST SLAM",
+          "radii": [
+            30
+          ],
+          "length": 8,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Slam just ahead of him. Radius and timing are guesses."
+        },
+        {
+          "skill": "GAPrisonerBossIcePunch",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "ICE PUNCH",
+          "radii": [
+            10
+          ],
+          "length": 80,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.55,
+          "lockAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Locked before he turns again midway; the ice goes the first way. Width and timing are guesses."
+        },
+        {
+          "skill": "PrisonerBossIceCrystal",
+          "source": "entity",
+          "path": "PrisonerBoss/PrisonerBossIceCrystal",
+          "shape": "circle",
+          "label": "",
+          "radii": [
+            10
+          ],
+          "aliveOnly": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Ice spikes from the ground pound, shattered later. No label, there are dozens. Radius is a guess."
+        },
+        {
+          "skill": "GAPrisonerBossSpearGroundslam",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "SPEAR SLAM",
+          "radii": [
+            20
+          ],
+          "length": 12,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.5,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Slam ahead of him. Radius and timing are guesses."
+        },
+        {
+          "skill": "EASPrisonerBossSpearGroundslamMega",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "circle",
+          "label": "MEGA SLAM",
+          "radii": [
+            55
+          ],
+          "length": 12,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.6,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Charged slam ahead of him. Radius and timing are guesses."
+        },
+        {
+          "skill": "GAPrisonerBossSpearRendToss",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "SPEAR THROW",
+          "radii": [
+            8
+          ],
+          "length": 90,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Thrown spear. Width, length and timing are guesses."
+        },
+        {
+          "skill": "GAPrisonerBossGigaCleave",
+          "source": "current",
+          "shape": "cone",
+          "label": "GIGA CLEAVE",
+          "radii": [
+            45
+          ],
+          "angle": 180,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Charging cleave. Size and timing are guesses."
+        },
+        {
+          "skill": "PrisonerBossIceWall",
+          "source": "entity",
+          "path": "PrisonerBoss/PrisonerBossIceWall",
+          "shape": "line",
+          "label": "",
+          "radii": [
+            5
+          ],
+          "awayFromBoss": true,
+          "awayFrom": "MiscellaneousObjects/ArenaMiddle",
+          "safe": true,
+          "startAt": 4,
+          "length": 15,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Triple ice slam hits from the arena centre: stand behind a frost wall. Size of the sheltered strip is a guess."
+        },
+        {
+          "skill": "EASPrisonerBossChillDonut",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "ring",
+          "label": "DONUT",
+          "radii": [
+            70
+          ],
+          "innerRadius": 20,
+          "onCaster": true,
+          "follow": true,
+          "hitAt": 0.75,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Ring around him, safe close in. Both radii and timing are guesses."
+        },
+        {
+          "skill": "EASPrisonerBossBloodTendrils",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "TENDRILS",
+          "radii": [
+            10
+          ],
+          "length": 70,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.4,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "oncePerCast": true,
+          "measured": false,
+          "note": "Beam-like tendrils along his facing. Width, length and timing are guesses."
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -7990,6 +8964,132 @@
       ],
       "wikiMonsterLevel": 47,
       "source": "https://poe2db.tw/us/Yama_The_White (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        {
+          "skill": "MeleeAtAnimationSpeedChaos",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "MELEE",
+          "radii": [ 20 ],
+          "angle": 100,
+          "facing": true,
+          "follow": true,
+          "hitAt": 0.45,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "guess"
+        },
+        {
+          "skill": "YamaTimestopFutureKill",
+          "source": "entity",
+          "path": "YamaBoss/objects/YamaFutureCone_Children/YamaFutureClone",
+          "anim": "134",
+          "shape": "circle",
+          "label": "SAFE",
+          "radii": [ 21 ],
+          "safe": true,
+          "playerHeight": true,
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Future kill: the clone that survives ends on animation 134 (the dying ones play 5/6). One cast seen, on a Sorceress."
+        },
+        {
+          "skill": "MPSYamaCloneTotemStrike",
+          "caster": "YamaBoss/YamaBossClone",
+          "source": "projectile",
+          "shape": "line",
+          "label": "",
+          "radii": [ 4 ],
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "Totem phase clones: line along each projectile's own path while it flies. width is a guess."
+        },
+        {
+          "skill": "MPSYamaCloneTotemStrike",
+          "caster": "YamaBoss/YamaBossClone",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "line",
+          "label": "",
+          "radii": [ 4 ],
+          "length": 110,
+          "follow": true,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "Early warning: clone to its cast destination. unverified."
+        },
+        {
+          "skill": "GSYamaChaosCloud",
+          "ignoreWhileMoving": true,
+          "source": "current",
+          "shape": "cone",
+          "label": "CHAOS SPRAY",
+          "radii": [ 50 ],
+          "angle": 180,
+          "facing": true,
+          "follow": true,
+          "lockAt": 0.13,
+          "hitAt": 0.37,
+          "hideAt": 0.75,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "staff_swipe_01: sweep 1.4-2.8s of ~3.8s; size is a guess"
+        },
+        {
+          "skill": "GSYamaDelayedEyeBlast",
+          "source": "current",
+          "shape": "circle",
+          "label": "EYE BLAST",
+          "radii": [ 35 ],
+          "atAim": true,
+          "hitAt": 0.9,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "guess: delayed explosion at the cast destination"
+        },
+        {
+          "skill": "YamaSoulrend",
+          "source": "projectile",
+          "shape": "circle",
+          "label": "",
+          "radii": [ 6 ],
+          "follow": true,
+          "delay": 0,
+          "chainGapSec": 0,
+          "measured": false,
+          "note": "~5 zigzagging projectiles: a circle rides each one. radius is a guess."
+        },
+        {
+          "skill": "DTTYamaJumpForwards",
+          "source": "current",
+          "shape": "cone",
+          "label": "LEAP CLEAVE",
+          "radii": [ 35 ],
+          "angle": 150,
+          "facing": true,
+          "follow": true,
+          "showFrom": 0.3,
+          "hitAt": 0.57,
+          "hideAt": 0.65,
+          "chainGapSec": 0,
+          "latestOnly": true,
+          "holdWhileCasting": true,
+          "measured": false,
+          "note": "leap_fwd_01: cleave at 1.43s of ~2.5s; size is a guess"
+        }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -8129,6 +9229,28 @@
       ],
       "wikiMonsterLevel": 52,
       "source": "https://poe2db.tw/us/Torvian%2C_Hand_of_the_Saviour (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        { "skill": "MeleeAtAnimationSpeedUnique", "ignoreWhileMoving": true, "source": "current", "shape": "cone", "label": "MELEE", "radii": [ 20 ], "angle": 100, "facing": true, "follow": true, "hitAt": 0.45, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "guess" },
+        { "skill": "MeleeAtAnimationSpeedBoss", "ignoreWhileMoving": true, "source": "current", "shape": "cone", "label": "MELEE", "radii": [ 20 ], "angle": 100, "facing": true, "follow": true, "hitAt": 0.45, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "guess" },
+        { "skill": "MAASTwilightGuardBossCombo", "source": "current", "shape": "cone", "label": "COMBO", "radii": [ 30 ], "angle": 120, "facing": true, "follow": true, "hitAt": 0.7, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "combo_01: lunges forward; size and timing are guesses" },
+        { "skill": "MAASTwilightGuardBossComboHoly", "source": "current", "shape": "cone", "label": "HOLY COMBO", "radii": [ 40 ], "angle": 120, "facing": true, "follow": true, "hitAt": 0.7, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "lunging combo; size and timing are guesses" },
+        { "skill": "EASTwilightOrderGuardBossSkybeam", "source": "entity", "path": "TwilightOrderSoldiers/TwilightOrderGuardBossSkyBeam", "shape": "circle", "label": "SKYBEAM", "radii": [ 25 ], "aliveOnly": true, "follow": true, "playerHeight": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "circle riding the beam" },
+        { "skill": "MPWTwilightGuardBossAxe", "source": "current", "shape": "line", "label": "AXE", "radii": [ 8 ], "length": 70, "facing": true, "follow": true, "lockAt": 0.28, "hitAt": 0.34, "hideAt": 0.72, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "axe_spin_01: thrown 0.75s, back 1.6s of 2.22s; size is a guess" },
+        { "skill": "MPWTwilightGuardBossAxeHoly", "source": "current", "shape": "line", "label": "HOLY AXE", "radii": [ 8 ], "length": 70, "facing": true, "follow": true, "hitAt": 0.34, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "guess, copied from the plain axe" },
+        { "skill": "MPWTwilightGuardBossAxe", "source": "projectile", "shape": "circle", "label": "", "radii": [ 8 ], "follow": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "circle riding the flying axe" },
+        { "skill": "MPWTwilightGuardBossAxeHoly", "source": "projectile", "shape": "circle", "label": "", "radii": [ 8 ], "follow": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "circle riding the flying axe" },
+        { "skill": "MPWTwilightOrderGuardBossTwinAxe", "source": "projectile", "shape": "circle", "label": "", "radii": [ 8 ], "follow": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "circle riding each flying axe" },
+        { "skill": "MPWTwilightOrderGuardBossTwinAxe", "source": "current", "shape": "circle", "label": "TWIN AXE", "radii": [ 30 ], "atAim": true, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "warning where the cascade starts; size is a guess" },
+        { "skill": "MPWTwilightOrderGuardBossTwinAxe", "source": "entity", "path": "Metadata/Effects/ServerEffect", "visual": "TwilightOrderGuardBoss/ao/holyAXE_shockwave_02", "shape": "circle", "label": "CASCADE 1", "radii": [ 15 ], "playerHeight": true, "delay": 0.8, "hideAfter": 0.8, "chainGapSec": 0, "measured": false, "note": "growing shockwave, stage 1; sizes and timing are guesses" },
+        { "skill": "MPWTwilightOrderGuardBossTwinAxe", "source": "entity", "path": "Metadata/Effects/ServerEffect", "visual": "TwilightOrderGuardBoss/ao/holyAXE_shockwave_02", "shape": "circle", "label": "CASCADE 2", "radii": [ 30 ], "playerHeight": true, "delay": 1.6, "showAfter": 0.8, "hideAfter": 1.6, "chainGapSec": 0, "measured": false, "note": "stage 2" },
+        { "skill": "MPWTwilightOrderGuardBossTwinAxe", "source": "entity", "path": "Metadata/Effects/ServerEffect", "visual": "TwilightOrderGuardBoss/ao/holyAXE_shockwave_02", "shape": "circle", "label": "CASCADE 3", "radii": [ 45 ], "playerHeight": true, "delay": 2.4, "showAfter": 1.6, "chainGapSec": 0, "measured": false, "note": "stage 3" },
+        { "skill": "MPWTwilightGuardBossBoulder","ignoreWhileMoving": true, "source": "current", "shape": "circle", "label": "BOULDER", "radii": [ 15 ], "atAim": true, "follow": true, "lockAt": 0.7, "hitAt": 0.82, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "rock_toss_01: aims until 2.73s, throws 2.91s of 3.31s; size is a guess" },
+        { "skill": "MPWTwilightGuardBossBoulderHoly", "ignoreWhileMoving": true, "source": "current", "shape": "circle", "label": "HOLY BOULDER", "radii": [ 20 ], "atAim": true, "follow": true, "lockAt": 0.7, "hitAt": 0.82, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "guess, copied from the plain boulder" },
+        { "skill": "DTTTwilightGuardBossLeap", "source": "current", "shape": "circle", "label": "LEAP", "radii": [ 25 ], "atAim": true, "hitAt": 0.65, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "leapslam_01: slam at 0.84s; size is a guess" },
+        { "skill": "DTTTwilightGuardBossLeapHoly", "source": "current", "shape": "circle", "label": "HOLY NOVA", "radii": [ 57 ], "atAim": true, "hitAt": 0.65, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "landing makes ring objects 57 units around it" },
+        { "skill": "DTTTwilightGuardBossLeapHoly", "source": "entity", "path": "TwilightOrderSoldiers/GuardBossHolyRingCentre", "shape": "circle", "label": "HOLY NOVA", "radii": [ 57 ], "playerHeight": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "stays while the ring's centre object exists" },
+        { "skill": "MAASTwilightOrderGuardBossCyclone", "source": "current", "shape": "circle", "label": "CYCLONE", "radii": [ 20 ], "onCaster": true, "follow": true, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "spinning charge; size is a guess" }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -8310,6 +9432,26 @@
       ],
       "wikiMonsterLevel": 65,
       "source": "https://poe2db.tw/us/Benedictus%2C_First_Herald_of_Utopia (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        { "skill": "GSTwilightOverlordRetreat", "source": "current", "shape": "circle", "label": "RETREAT SLAM", "radii": [ 20 ], "length": 10, "facing": true, "follow": true, "hitAt": 0.6, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "retreat_combo_01: contact 1.27s of 2.07s; moves backwards; size is a guess" },
+        { "skill": "GSTwilightOverlordSnakeTeleport", "source": "entity", "path": "Metadata/Effects/ServerEffect", "visual": "TwilightOrderOverlord/ao/lightning_warp_indicator", "shape": "circle", "label": "LIGHTNING WARP", "radii": [ 25 ], "playerHeight": true, "delay": 2.2, "chainGapSec": 0, "measured": false, "note": "the game's own warp marker, where he reappears (the cast's target is elsewhere); size is a guess" },
+        { "skill": "GPSTwilightOrderOverlordRock", "source": "projectile", "shape": "circle", "label": "", "radii": [ 15 ], "delay": 1, "chainGapSec": 0, "measured": false, "note": "thrown rocks: circle at each landing point while in flight; size is a guess" },
+        { "skill": "EASOverlordLightningBarrage", "source": "current", "shape": "line", "label": "BARRAGE", "radii": [ 10 ], "length": 100, "facing": true, "follow": true, "hitAt": 0.12, "hideAt": 0.29, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "lightning_snake_barrage_01 beam 1 of 3: fires 1.34-3.05s of about 10.9s; size is a guess" },
+        { "skill": "EASOverlordLightningBarrage", "source": "current", "shape": "line", "label": "BARRAGE", "radii": [ 10 ], "length": 100, "facing": true, "follow": true, "showFrom": 0.39, "hitAt": 0.44, "hideAt": 0.60, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "beam 2 of 3: teleport 4.17s, fires 4.79-6.48s" },
+        { "skill": "EASOverlordLightningBarrage", "source": "current", "shape": "line", "label": "BARRAGE", "radii": [ 10 ], "length": 100, "facing": true, "follow": true, "showFrom": 0.70, "hitAt": 0.75, "hideAt": 0.91, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "beam 3 of 3: teleport 7.60s, fires 8.19-9.89s" },
+        { "skill": "GTOverlordBossRaiseAndRazePlacement", "source": "entity", "path": "TwilightOverlordUpwardRock", "shape": "circle", "label": "ROCK", "radii": [ 15 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "unverified object; size is a guess" },
+        { "skill": "EASTwilightOverlordBoulderSummon", "source": "entity", "path": "TwilightOverlordBoulder", "shape": "circle", "label": "BOULDER", "radii": [ 12 ], "follow": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "unverified object; size is a guess" },
+        { "skill": "EASTwilightOverlordBoulderSummon", "source": "entity", "path": "TwilightOrderExcavationOverlord/Objects/TwilightOverlordLightningRod", "shape": "circle", "label": "ROD", "radii": [ 15 ], "playerHeight": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "rods left behind by the boulders; size is a guess" },
+        { "skill": "EASTwilightOverlordLineMaze", "source": "current", "shape": "circle", "label": "SAFE", "radii": [ 25 ], "safe": true, "onCaster": true, "follow": true, "delay": 0, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "donut blast: stand under him" },
+        { "skill": "EASTwilightOverlordLineMaze", "source": "entity", "path": "TwilightOverlordMazeRock", "gaps": true, "bornDuring": [ "EASTwilightOverlordLineMaze" ], "shape": "circle", "label": "SAFE", "radii": [ 7 ], "safe": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "passage in each maze wall" },
+        { "skill": "EASTwilightOverlordLineMaze", "source": "entity", "path": "TwilightOverlordMazeRock", "gaps": true, "bornDuring": [ "EASTwilightOverlordLineMaze" ], "shape": "line", "label": "", "radii": [ 1 ], "safe": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "route through the passages" },
+        { "skill": "EASTwilightOverlordCircleMaze", "source": "current", "shape": "circle", "label": "SAFE", "radii": [ 25 ], "safe": true, "onCaster": true, "follow": true, "delay": 0, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "assumed to be the same as the line maze" },
+        { "skill": "EASOverlordLeftPillarLift", "source": "entity", "path": "TwilightOrderExcavationOverlord/Objects/ArenaMiddle", "whileCasting": true, "shape": "line", "label": "", "radii": [ 35 ], "span": [ -60, -100, 79, -100 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "smashed side of the arena, measured from a screenshot" },
+        { "skill": "EASOverlordRightPillarLift", "source": "entity", "path": "TwilightOrderExcavationOverlord/Objects/ArenaMiddle", "whileCasting": true, "shape": "line", "label": "", "radii": [ 35 ], "span": [ -60, 100, 79, 100 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "mirror of the left one; skill name assumed" },
+        { "skill": "EASOverlordLeftPillarLift", "source": "entity", "path": "TwilightOrderExcavationOverlord/Objects/ArenaMiddle", "whileCasting": true, "shape": "line", "label": "", "radii": [ 35 ], "span": [ -60, 100, 79, 100 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "both sides at once: the other side" },
+        { "skill": "EASOverlordRightPillarLift", "source": "entity", "path": "TwilightOrderExcavationOverlord/Objects/ArenaMiddle", "whileCasting": true, "shape": "line", "label": "", "radii": [ 35 ], "span": [ -60, -100, 79, -100 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "both sides at once: the other side" },
+        { "skill": "EASTwilightOverlordXBlast", "source": "current", "shape": "circle", "label": "X BLAST", "radii": [ 30 ], "delay": 0, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "x_blast_01 updates its target until 2.30s; no blast objects show up as entities; size is a guess" }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
@@ -8449,6 +9591,57 @@
       ],
       "wikiMonsterLevel": 53,
       "source": "https://poe2db.tw/us/Tavakai%2C_the_Chieftain (skills with a stated cooldown only; cooldown = wiki lower bound, not measured)",
+      "groundCircles": [
+        { "skill": "MAASKaruiCaptainBoss2Emerge", "source": "current", "shape": "line", "label": "SUNDER", "radii": [ 26 ], "length": 140, "facing": true, "follow": true, "showFrom": 0.26, "lockAt": 0.32, "hitAt": 0.35, "hideAt": 0.42, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "phase2_emerge_01: sunder 3.08s of 8.90s; size copied from phase 1 sunder" },
+        { "skill": "MAASKaruiCaptainBoss2Emerge", "source": "current", "shape": "cone", "label": "COMBO", "radii": [ 30 ], "angle": 120, "facing": true, "follow": true, "hideAt": 0.72, "delay": 0, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "frontal cone for the whole combo, same as the unhinged one; size is a guess" },
+        { "skill": "MAASKaruiCaptainBoss2Emerge", "source": "current", "shape": "circle", "label": "LEAP", "radii": [ 25 ], "lockAt": 0.81, "showFrom": 0.72,"hitAt": 0.83, "hideAt": 0.88, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "phase2_emerge_01: landed 7.39s; size is a guess" },
+        { "skill": "EAAKaruiCaptainBoss2LeapSlam", "source": "current", "shape": "circle", "label": "LEAP", "radii": [ 22 ], "hitAt": 0.45, "hideAt": 0.6, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "T2 leap_slam_01: impact 1.40s of about 3.1s" },
+        { "skill": "GTKaruiCaptainBoss2JadeSunder", "source": "current", "shape": "line", "label": "SUNDER", "radii": [ 26 ], "length": 140, "facing": true, "follow": true, "lockAt": 0.55, "hitAt": 0.64, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "T2 jade_sunder_01: contact 1.89s of about 2.95s; size copied from phase 1" },
+        { "skill": "EASKaruiCaptainBoss2Laser", "source": "current", "shape": "line", "label": "BLOOD BEAM", "radii": [ 8 ], "length": 100, "facing": true, "follow": true, "hitAt": 0.32, "hideAt": 0.58, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "spear_blood_beam_01: damage 1.78-3.06s; size is a guess" },
+        { "skill": "EAAKaruiCaptainBoss2SlamCombo", "source": "current", "shape": "circle", "label": "SLAM COMBO", "radii": [ 42 ], "length": 17, "facing": true, "follow": true, "hitAt": 0.3, "hideAt": 0.8,"chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "slam_combo_01: two slams about 1.0s; timing and size are guesses" },
+        { "skill": "MAASKaruiCaptainBoss2UnhingedCombo", "source": "current", "shape": "line", "label": "SUNDER", "radii": [ 26 ], "length": 140, "facing": true, "follow": true, "showFrom": 0.27, "lockAt": 0.33, "hitAt": 0.36, "hideAt": 0.43, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "T2 unhinged_01: sunder 3.39s of about 9.40s" },
+        { "skill": "MAASKaruiCaptainBoss2UnhingedCombo", "source": "current", "shape": "cone", "label": "COMBO", "radii": [ 30 ], "angle": 120, "facing": true, "follow": true, "hideAt": 0.75, "delay": 0, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "frontal cone for the whole combo; size is a guess" },
+        { "skill": "MAASKaruiCaptainBoss2UnhingedCombo", "source": "current", "shape": "circle", "label": "LEAP", "radii": [ 25 ], "lockAt": 0.8, "showFrom": 0.7,"hitAt": 0.82, "hideAt": 0.87, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "landed 7.67s" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "ground_effects/VisibleServerGroundEffect", "visual": "Tavakai/night_hollow", "shape": "circle", "label": "GROUND", "radii": [ 20 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "Tavakai's ground effect only; size is a guess" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "ground_effects/VisibleServerGroundEffect", "visual": "Tavakai/fever_grd", "shape": "circle", "label": "FEVER", "radii": [ 20 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "radius given by the player" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "KaruiCaptainBossGodVolcano", "shape": "circle", "label": "VOLCANO", "radii": [ 35 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "radius given by the player" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "Metadata/Effects", "visual": "Tavakai/storm_warning_aoe", "shape": "circle", "label": "RAIN", "radii": [ 15 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "ice rain warning, from the preload list; size is a guess" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "Metadata/Effects", "visual": "Tavakai/ocean_impact", "shape": "circle", "label": "RAIN", "radii": [ 15 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "ice rain impact, from the preload list; size is a guess" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "ground_effects/VisibleServerGroundEffect", "visual": "Tavakai/moon_beam", "shape": "circle", "label": "MOON BEAM", "radii": [ 25 ], "follow": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "size is a guess" },
+        { "skill": "EASKaruiCaptainBoss2RequestDivineAid", "source": "entity", "path": "KaruiCaptainBossJadeStabSpike", "shape": "circle", "label": "", "radii": [ 6 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "each spike lasts about 3s; size is a guess" },
+        { "skill": "EAAKaruiCaptainBoss3PustulePropagator", "source": "entity", "path": "KaruiCaptainBoss3Pustule", "shape": "circle", "label": "", "radii": [ 8 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "phase 3 spikes rising from the ground; size is a guess" },
+        { "skill": "EAAKaruiCaptainBoss3PustulePropagator", "source": "entity", "path": "KaruiCaptainBossGodStarFall", "shape": "circle", "label": "STARFALL", "radii": [ 18 ], "follow": true, "delay": 0, "chainGapSec": 0, "measured": false, "note": "size is a guess" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "entity", "path": "KaruiCaptainBoss3AlternatingSlamSpikeMine", "shape": "circle", "label": "", "radii": [ 12 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "spike mines; size is a guess" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "entity", "path": "KaruiCaptainBoss3AlternatingSlamSpikeMine", "anim": "5", "shape": "circle", "label": "", "radii": [ 22 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "explosion size: charging" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "entity", "path": "KaruiCaptainBoss3AlternatingSlamSpikeMine", "anim": "-1", "shape": "circle", "label": "", "radii": [ 22 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "explosion size: between charge and detonation" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "entity", "path": "KaruiCaptainBoss3AlternatingSlamSpikeMine", "anim": "3", "shape": "circle", "label": "", "radii": [ 22 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "explosion size: detonating" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "current", "shape": "circle", "label": "SLAM 1", "radii": [ 20 ], "length": 20, "facing": true, "follow": true, "hitAt": 0.41, "hideAt": 0.43, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "inject_synthol_01: 4.44s of 10.80s" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "current", "shape": "circle", "label": "SLAM 2", "radii": [ 20 ], "length": 32, "facing": true, "facingOffset": 180, "follow": true, "showFrom": 0.43, "hitAt": 0.5, "hideAt": 0.52, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "5.40s, behind him" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "current", "shape": "cone", "label": "", "radii": [ 120 ], "angle": 40, "facing": true, "follow": true, "hitAt": 0.41, "hideAt": 0.43, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "wave from slam 1; assumed like slam 2" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "current", "shape": "cone", "label": "", "radii": [ 120 ], "angle": 40, "facing": true, "facingOffset": 180, "follow": true, "showFrom": 0.43, "hitAt": 0.5, "hideAt": 0.52, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "wave from slam 2: killed a player 102 behind him" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "current", "shape": "cone", "label": "", "radii": [ 120 ], "angle": 40, "facing": true, "follow": true, "showFrom": 0.52, "hitAt": 0.59, "hideAt": 0.62, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "wave from slam 3; assumed like slam 2" },
+        { "skill": "MAASKaruiCaptainBoss3JuicedUpSlam", "source": "current", "shape": "circle", "label": "SLAM 3", "radii": [ 20 ], "length": 22, "facing": true, "follow": true, "showFrom": 0.52, "hitAt": 0.59, "hideAt": 0.62, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "6.34s" },
+        { "skill": "DTTKaruiCaptainBoss3Leap", "source": "current", "shape": "circle", "label": "LEAP", "radii": [ 37 ], "hitAt": 0.58, "hideAt": 0.7, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "T3 leap_slam_01: lands 1.40s" },
+        { "skill": "MeleeAtAnimationSpeedBoss180", "source": "current", "shape": "cone", "label": "", "radii": [ 30 ], "angle": 120, "facing": true, "facingOffset": 180, "follow": true, "hitAt": 0.6, "hideAt": 0.75, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "attack behind him; timing and size are guesses" },
+        { "skill": "MeleeAtAnimationSpeedBoss180", "source": "current", "shape": "circle", "label": "SLAM", "radii": [ 20 ], "length": 40, "facing": true, "facingOffset": 180, "lockAt": 0.1, "showFrom": 0.2, "hitAt": 0.65, "hideAt": 0.72, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "measured": false, "note": "stab_slam_180_01: slam 1.60s, 40 grid from where he starts; size is a guess" },
+        { "skill": "MAASKaruiCaptainBoss3Unhinged", "source": "current", "shape": "cone", "label": "COMBO", "radii": [ 35 ], "angle": 120, "facing": true, "follow": true, "hideAt": 0.92, "delay": 0, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "T3 unhinged_01: slams and stabs 3.66-9.48s; size is a guess" },
+        { "skill": "MeleeAtAnimationSpeedBoss", "source": "current", "shape": "cone", "label": "","radii": [ 22 ], "angle": 120, "facing": true, "follow": true, "hitAt": 0.47, "hideAt": 0.55, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "ignoreWhileMoving": true, "measured": false, "note": "attack_01/02: slam at 45% / 49%; size is a guess" },
+        { "skill": "MAASKaruiCaptainBoss360Cleave","source": "current", "shape": "circle", "label": "360 CLEAVE", "radii": [ 28 ], "onCaster": true, "follow": true, "hitAt": 0.48, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "circle_cleave_01; size and hit time are guesses" },
+        { "skill": "DTTKaruiCaptainBossLeapSlam", "source": "current", "shape": "circle", "label": "LEAP", "radii": [ 22 ], "hitAt": 0.49, "hideAt": 0.52, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "leap_slam_01: slam 1.70s of 3.50s, at the landing point" },
+        { "skill": "DTTKaruiCaptainBossLeapSlam", "source": "current", "shape": "circle", "label": "QUAKE", "radii": [ 20 ], "onCaster": true, "follow": true, "showFrom": 0.52, "hitAt": 0.74, "hideAt": 0.78, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "leap_slam_01: second slam 2.57s" },
+        { "skill": "KaruiCaptainBossHookToss", "source": "current", "shape": "line", "label": "HOOK", "radii": [ 5 ], "length": 87, "facing": true, "follow": true, "lockAt": 0.57, "hitAt": 0.95, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "hook_combo_throw_hook_01: hook reaches 943 units at 0.79s of 0.83s" },
+        { "skill": "EAAKaruiCaptainBossJadeStomp", "source": "current", "shape": "cone", "label": "JADE WALL", "radii": [ 51 ], "angle": 120, "facing": true, "follow": true, "lockAt": 0.22, "hitAt": 0.63, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "jade_stomp_01: wall arc spawns 1.35s, smashed 2.82s of 4.50s" },
+        { "skill": "EAAKaruiCaptainBossRollingSlamCombo", "source": "current", "shape": "circle", "label": "SLAM 1", "radii": [ 18 ], "length": 14, "facing": true, "follow": true, "hitAt": 0.46, "hideAt": 0.49, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "rolling_slam_combo_01: 2.21s of 4.78s" },
+        { "skill": "EAAKaruiCaptainBossRollingSlamCombo", "source": "current", "shape": "circle", "label": "SLAM 2", "radii": [ 18 ], "length": 14, "facing": true, "follow": true, "showFrom": 0.49, "hitAt": 0.63, "hideAt": 0.66, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "3.02s" },
+        { "skill": "EAAKaruiCaptainBossRollingSlamCombo", "source": "current", "shape": "circle", "label": "SLAM 3", "radii": [ 18 ], "length": 14, "facing": true, "follow": true, "showFrom": 0.66, "hitAt": 0.81, "hideAt": 0.85, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "3.86s" },
+        { "skill": "GTKaruiCaptainBossJadeSunder", "source": "current", "shape": "line", "label": "SUNDER", "radii": [ 16 ], "length": 140, "facing": true, "follow": true, "lockAt": 0.5, "hitAt": 0.72, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "jade_sunder_01: contact 2.41s of 3.33s; size is a guess" },
+        { "skill": "GAKaruiCaptainBossSpiritChieftainSlam", "source": "current", "shape": "circle", "label": "SPIRIT SLAM", "radii": [ 45 ], "onCaster": true, "follow": true,"hitAt": 0.84, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "ignoreWhileMoving": true, "measured": false, "note": "warcry_01: contact 1.95s; where the spirit slams is a guess" },
+        { "skill": "MAASKaruiCaptainBossUnhingedCombo", "source": "current", "shape": "circle", "label": "SLAM 1", "radii": [ 18 ], "length": 16, "facing": true, "follow": true, "showFrom": 0.18, "hitAt": 0.31, "hideAt": 0.33, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "unhinged_01: 4.60s of 14.77s" },
+        { "skill": "MAASKaruiCaptainBossUnhingedCombo", "source": "current", "shape": "circle", "label": "SLAM 2", "radii": [ 18 ], "length": 17, "facing": true, "follow": true, "showFrom": 0.33, "hitAt": 0.42, "hideAt": 0.45, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "6.17s, boulder toss" },
+        { "skill": "MAASKaruiCaptainBossUnhingedCombo", "source": "current", "shape": "circle", "label": "STOMP", "radii": [ 30 ], "onCaster": true, "follow": true, "showFrom": 0.55, "hitAt": 0.66, "hideAt": 0.69, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "9.70s; size is a guess" },
+        { "skill": "MAASKaruiCaptainBossUnhingedCombo", "source": "current", "shape": "cone", "label": "CRYSTAL CLEAVE", "radii": [ 45 ], "angle": 140, "facing": true, "follow": true, "showFrom": 0.69, "hitAt": 0.78, "hideAt": 0.82, "chainGapSec": 0, "latestOnly": true, "holdWhileCasting": true, "oncePerCast": true, "measured": false, "note": "11.50s; size is a guess" },
+        { "skill": "MAASKaruiCaptainBossUnhingedCombo", "source": "entity", "path": "KaruiCaptainBossUnhingedCrystal", "shape": "circle", "label": "CRYSTAL", "radii": [ 15 ], "delay": 0, "chainGapSec": 0, "measured": false, "note": "size is a guess" }
+      ],
       "phases": [],
       "stages": [],
       "skills": [
