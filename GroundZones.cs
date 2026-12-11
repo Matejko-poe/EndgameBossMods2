@@ -189,7 +189,8 @@ public partial class EndgameBossMods
                             }
                             // aim log: the last progress at which dest still changed (while the player moves) is the real lock point
                             if (_rec.IsOpen && float.IsFinite(prog))
-                                _rec.Write("aim", new { id = e.Id, skill = def.Skill, prog = Math.Round(prog, 3), dest = new { x = dx, y = dy }, player = new { x = Math.Round(_playerGrid.X, 1), y = Math.Round(_playerGrid.Y, 1) } });
+                                // len/speed: the animation's own length and playback speed, to turn game-file hit times into percentages
+                                _rec.Write("aim", new { id = e.Id, skill = def.Skill, prog = Math.Round(prog, 3), len = actor.AnimationController?.MaxRawAnimationProgress, speed = actor.AnimationController?.AnimationSpeed, dest = new { x = dx, y = dy }, player = new { x = Math.Round(_playerGrid.X, 1), y = Math.Round(_playerGrid.Y, 1) } });
                             continue;
                         }
                         var isNew = st.Seen == 0 || now - st.Seen > 0.3 || st.X != dx || st.Y != dy;
